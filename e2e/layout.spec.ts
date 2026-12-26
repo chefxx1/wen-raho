@@ -11,3 +11,12 @@ for (const width of [320, 390, 1280]) {
     }
   })
 }
+
+test('prints a real bill into each note', async ({ app, page }) => {
+  const bills = app.wallet().locator('.bill')
+  await expect(bills).toHaveCount(2)
+  for (const bill of await bills.all()) {
+    const picture = await bill.evaluate((el) => getComputedStyle(el).maskImage.match(/url\("(.+?)"\)/)?.[1] ?? '')
+    expect((await page.request.get(picture)).headers()['content-type']).toBe('image/webp')
+  }
+})

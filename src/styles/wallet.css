@@ -63,25 +63,37 @@ main > .wallet {
   background: var(--money);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--money-ink) 35%, transparent);
 }
-/* The sign stands between the amount and the engraving, which moves aside for it. */
-.money-sign {
+/* A real bill, printed in the ink of the note: the paper is see-through, and it fades out behind the amount. */
+.bill {
   position: absolute;
-  top: 6px;
-  right: 88px;
-  height: 74px;
-  fill: var(--money-ink);
-  opacity: 0.2;
+  inset: 0;
+  background: var(--money-ink);
+  opacity: 0.42;
+  mask-image: var(--bill), linear-gradient(90deg, transparent 30%, #000 62%, #000 80%, var(--bill-end, #000) 89%);
+  mask-size:
+    var(--bill-width) auto,
+    100% 100%;
+  mask-position:
+    right var(--bill-x) top var(--bill-y),
+    0 0;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
 }
-.money-sign[data-sign="lbp"] {
-  top: 5px;
-  height: 54px;
+[data-money="usd"] > .bill {
+  --bill: url("../assets/bill-usd.webp");
+  --bill-width: 350px;
+  --bill-x: -72px;
+  --bill-y: -7px;
 }
-.notes .note:not([data-money="gold"]) .note-pattern {
-  left: auto;
-  right: -62px;
-  width: calc(100% + 62px);
+[data-money="lbp"] > .bill {
+  --bill: url("../assets/bill-lbp.webp");
+  --bill-width: 236px;
+  --bill-x: 34px;
+  --bill-y: -35px;
+  --bill-end: transparent;
+  opacity: 0.58;
 }
-.note > :not(.note-pattern, .money-sign) {
+.note > :not(.note-pattern, .bill) {
   position: relative;
 }
 .note-pattern {
@@ -193,22 +205,21 @@ main > .gold-note {
   border-radius: 16px;
   box-shadow: none;
 }
-/* Turned around, so the engraving is not behind the digits. */
-.note.big .note-pattern {
-  transform: translateX(-34px) scaleX(-1);
-  width: calc(100% + 34px);
-  opacity: 0.22;
+.note.big .bill {
+  opacity: 0.3;
+  mask-position:
+    left var(--bill-x) top var(--bill-y),
+    0 0;
+  mask-image: var(--bill), linear-gradient(90deg, #000 40%, rgb(0 0 0 / 0.3) 66%);
 }
-.note.big .money-sign {
-  top: 50%;
-  right: auto;
-  left: 50%;
-  height: 78px;
-  translate: -50% -50%;
+.note.big[data-money="usd"] > .bill {
+  --bill-x: -38px;
 }
-.note.big .money-sign[data-sign="lbp"] {
-  height: 62px;
-  opacity: 0.13;
+.note.big[data-money="lbp"] > .bill {
+  --bill-x: -68px;
+  --bill-y: -34px;
+  opacity: 0.4;
+  mask-image: var(--bill), linear-gradient(90deg, #000 24%, transparent 47%);
 }
 .note.big .amount {
   height: 100%;

@@ -133,7 +133,7 @@
   height: 84px;
   margin-bottom: 14px;
 }
-.fan span {
+.fan > span {
   position: absolute;
   inset: 12px 14px auto;
   height: 58px;
@@ -144,12 +144,19 @@
   rotate: -9deg;
   transform-origin: 50% 160%;
 }
-.fan span + span {
+.fan > span + span {
   rotate: 7deg;
   box-shadow: 0 -1px 6px rgb(0 0 0 / 0.16);
 }
 .fan .note-pattern {
   height: 100%;
+}
+.fan [data-money] > .bill {
+  --bill-width: 126px;
+  opacity: 0.6;
+  mask-image: var(--bill);
+  mask-position: center;
+  mask-size: var(--bill-width) auto;
 }
 .status {
   white-space: nowrap;

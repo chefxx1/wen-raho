@@ -5,7 +5,6 @@ import { formatMoney, signedNumber } from '@/domain/money'
 import { portfolioOf } from '@/domain/portfolio'
 import { walletOf } from '@/domain/transactions'
 import { Icon } from '@/ui/Icon'
-import { MoneySign } from '@/ui/MoneySign'
 import { NotePattern } from '@/ui/NotePattern'
 
 // The middle of a note always shows, because that is where assistive technology taps.
@@ -54,8 +53,7 @@ function Note({ note, up, from }: { note: Held; up: number; from?: number }) {
       onClick={onClick}
       onAnimationEnd={() => setStart(undefined)}
     >
-      <NotePattern />
-      {money !== 'gold' && <MoneySign money={money} />}
+      {money === 'gold' ? <NotePattern /> : <span className="bill" aria-hidden="true" />}
       <span>{name}</span>
       <b>{amount}</b>
       <em>{action}</em>

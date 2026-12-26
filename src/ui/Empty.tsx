@@ -19,12 +19,11 @@ export function Empty({
   return (
     <div className="empty">
       <div className="fan" aria-hidden="true">
-        <span data-money={back}>
-          <NotePattern />
-        </span>
-        <span data-money={front}>
-          <NotePattern />
-        </span>
+        {[back, front].map((money, i) => (
+          <span key={i === 0 ? 'back' : 'front'} data-money={money}>
+            {money === 'gold' ? <NotePattern /> : <span className="bill" />}
+          </span>
+        ))}
       </div>
       <h3>{title}</h3>
       {text && <p>{text}</p>}
