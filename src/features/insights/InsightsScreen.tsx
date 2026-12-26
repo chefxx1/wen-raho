@@ -174,7 +174,7 @@ export function InsightsScreen() {
               return (
                 <li key={c.id} data-over={(cap && c.amount > cap) || undefined}>
                   <span dir="auto">
-                    <Icon name={category.icon} size={16} />
+                    <Icon name={category.icon} />
                     {category.name}
                   </span>
                   <span>{money(c.amount)}</span>

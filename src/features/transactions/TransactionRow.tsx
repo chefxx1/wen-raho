@@ -55,24 +55,25 @@ function summarise(tx: Transaction, currency: Currency): Summary {
 export function TransactionRow({ tx, showDate }: { tx: Transaction; showDate?: boolean }) {
   const { state, display, open, today } = useApp()
   const { main, detail, tone } = summarise(tx, display)
+  const money = moneyOf(tx)
   const title = txTitle(state, tx)
   const sub = [tx.note && title, showDate && dayLabel(tx.date, today)].filter(Boolean).join(', ')
   const showDetail = detail !== '' && detail !== main.replace(/^[+\u2212]/, '')
-  return (
-    <li>
-      <button type="button" className="tx" onClick={() => open(editorFor(tx))}>
-        <span className="tx-icon" data-money={moneyOf(tx)}>
-          <Icon name={txIcon(state, tx)} />
-        </span>
-        <span className="tx-text">
-          <span dir="auto">{tx.note || title}</span>
-          {sub && <small>{sub}</small>}
-        </span>
-        <span className="tx-amount">
-          <span data-tone={tone}>{main}</span>
-          {showDetail && <small>{detail}</small>}
-        </span>
-      </button>
-    </li>
+
+  const row = (
+    <button type="button" className="tx" onClick={() => open(editorFor(tx))}>
+      <span className="tx-icon" data-money={money}>
+        <Icon name={txIcon(state, tx)} size={27} split={money === 'both'} />
+      </span>
+      <span className="tx-text">
+        <span dir="auto">{tx.note || title}</span>
+        {sub && <small>{sub}</small>}
+      </span>
+      <span className="tx-amount">
+        <span data-tone={tone}>{main}</span>
+        {showDetail && <small>{detail}</small>}
+      </span>
+    </button>
   )
+  return <li>{row}</li>
 }

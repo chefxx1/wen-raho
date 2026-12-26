@@ -90,7 +90,7 @@ export function InvestScreen() {
                     onClick={() => open({ name: 'holdingDetail', id: v.holding.id })}
                   >
                     <span className="tx-icon" data-money="gold">
-                      <Icon name={KINDS[v.holding.kind].icon} />
+                      <Icon name={KINDS[v.holding.kind].icon} size={27} />
                     </span>
                     <span className="tx-text">
                       <span dir="auto">{v.holding.name}</span>

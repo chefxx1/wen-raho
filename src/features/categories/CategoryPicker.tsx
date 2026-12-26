@@ -26,7 +26,7 @@ export function CategoryPicker({
       {shown.map((c) => (
         <button key={c.id} type="button" aria-pressed={c.id === value} onClick={() => onChange(c.id)}>
           <span>
-            <Icon name={c.icon} />
+            <Icon name={c.icon} size={29} />
           </span>
           <small dir="auto">{c.name}</small>
         </button>
@@ -34,14 +34,14 @@ export function CategoryPicker({
       {shown.length < all.length ? (
         <button type="button" onClick={() => setExpanded(true)}>
           <span>
-            <Icon name="dots" />
+            <Icon name="dots" size={29} />
           </span>
           <small>More</small>
         </button>
       ) : (
         <button type="button" onClick={() => open({ name: 'category' })}>
           <span>
-            <Icon name="plus" />
+            <Icon name="plus" size={29} />
           </span>
           <small>New</small>
         </button>

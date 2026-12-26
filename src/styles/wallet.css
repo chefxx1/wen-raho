@@ -93,23 +93,16 @@ main > .wallet {
 }
 .actions {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
 }
 .actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 50px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 0 6px;
   border-radius: 12px;
-  background: var(--cedar-light);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-}
-.actions .pay {
-  background: #fff;
-  color: #0f3d2e;
 }
 .include {
   display: flex;
@@ -216,16 +209,4 @@ main > .gold-note {
 }
 .convert ~ .hint {
   margin: 12px 0 18px;
-}
-
-/* Which money a transaction used. */
-.tx-icon[data-money="usd"],
-.tx-icon[data-money="lbp"],
-.tx-icon[data-money="gold"] {
-  background: var(--money);
-  color: var(--money-ink);
-}
-.tx-icon[data-money="both"] {
-  background: linear-gradient(135deg, var(--usd) 50%, var(--lbp) 50%);
-  color: #000;
 }

@@ -70,7 +70,7 @@ export function CategoryForm({ id, onClosed }: { id?: string; onClosed: () => vo
       <fieldset className="icons" aria-label="Icon">
         {CATEGORY_ICONS.map((n) => (
           <button key={n} type="button" aria-pressed={n === icon} aria-label={`Icon ${n}`} onClick={() => setIcon(n)}>
-            <Icon name={n} />
+            <Icon name={n} size={26} />
           </button>
         ))}
       </fieldset>

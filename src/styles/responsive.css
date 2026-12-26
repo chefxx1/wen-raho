@@ -3,12 +3,8 @@
     padding: 0 3px;
     font-size: 12px;
   }
-  .actions {
-    gap: 6px;
-  }
   .actions button {
-    font-size: 14px;
-    padding: 0 6px;
+    font-size: 13px;
   }
   .categories small {
     font-size: 11px;

@@ -190,7 +190,7 @@ export function HoldingEditor({
       ) : (
         <>
           <div className="group">
-            <Row label="Purchase price">
+            <Row label="Price paid">
               <NumberInput
                 label="Purchase price in USD"
                 decimals={2}

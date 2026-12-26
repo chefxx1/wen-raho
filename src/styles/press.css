@@ -9,10 +9,9 @@ button,
 .secondary,
 .chip,
 .icon-button,
-.actions button,
 .text-button,
 .total small,
-.tabs svg,
+.icon,
 .categories span,
 .icons button,
 .note > em {
@@ -22,7 +21,7 @@ button,
     color 0.2s,
     opacity 0.2s;
 }
-:is(.primary, .secondary, .chip, .actions button):active {
+:is(.primary, .secondary, .chip):active {
   scale: 0.97;
   transition-duration: 0.08s;
 }
@@ -32,14 +31,13 @@ button,
 .icon-button:active,
 .total:active small,
 .tabs button:active svg,
-.categories button:active span,
+.categories button:active .icon,
+.actions button:active .icon,
+.tx:active .icon,
 .icons button:active,
 .note:active > em {
   scale: 0.9;
   transition-duration: 0.08s;
-}
-.icon-button:active {
-  background: var(--fill);
 }
 .text-button:active,
 .delete:active {
@@ -64,9 +62,11 @@ button.row,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .tx:hover,
-  .icon-button:hover {
+  .tx:hover {
     background: var(--fill);
+  }
+  .icon-button:hover {
+    color: var(--link);
   }
   .chip:hover,
   .secondary:hover {

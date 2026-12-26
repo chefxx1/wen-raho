@@ -16,7 +16,7 @@ export function Header({ title, arabic, children }: { title: string; arabic?: st
       </h1>
       {children}
       <button type="button" className="icon-button" aria-label="Settings" onClick={() => open({ name: 'settings' })}>
-        <Icon name="settings" size={23} />
+        <Icon name="settings" size={25} />
       </button>
     </header>
   )

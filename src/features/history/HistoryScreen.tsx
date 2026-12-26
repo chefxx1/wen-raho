@@ -77,12 +77,12 @@ export function HistoryScreen() {
         </label>
         <button
           type="button"
-          className="icon-button filled"
+          className="icon-button"
           aria-label={`Filters${active.length ? `, ${active.length} active` : ''}`}
           data-on={active.length > 0 || undefined}
           onClick={() => setEditing(true)}
         >
-          <Icon name="sliders" />
+          <Icon name="sliders" size={23} />
         </button>
       </div>
       <Segmented<TxFilter['type']>

@@ -15,9 +15,9 @@ export function HoldingForm({ id, onClosed }: { id?: string; onClosed: () => voi
     <Sheet title="Add investment" onClosed={onClosed}>
       <div className="categories kinds">
         {(Object.keys(KINDS) as HoldingKind[]).map((k) => (
-          <button key={k} type="button" onClick={() => setKind(k)}>
+          <button key={k} type="button" data-kind={k} onClick={() => setKind(k)}>
             <span>
-              <Icon name={KINDS[k].icon} />
+              <Icon name={KINDS[k].icon} size={34} />
             </span>
             <small>{KINDS[k].name}</small>
           </button>

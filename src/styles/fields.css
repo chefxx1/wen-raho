@@ -220,13 +220,15 @@ input::placeholder {
   display: grid;
   place-items: center;
   width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--fill);
+  height: 40px;
+}
+/* Once one is picked, the others step back. */
+.categories:has([aria-pressed="true"]) button:not([aria-pressed="true"]) span {
+  opacity: 0.4;
 }
 .categories [aria-pressed="true"] span {
-  background: var(--cedar);
-  color: var(--on-cedar);
+  color: var(--link);
+  scale: 1.16;
 }
 .categories small {
   font-size: 12px;
@@ -249,6 +251,18 @@ input::placeholder {
   font-size: 14px;
   color: var(--ink);
 }
+.kinds [data-kind="gold"] span {
+  color: var(--gold-bar);
+}
+.kinds [data-kind="silver"] span {
+  color: #8d97a1;
+}
+.kinds [data-kind="platinum"] span {
+  color: #5f8093;
+}
+.kinds [data-kind="palladium"] span {
+  color: #a07c62;
+}
 .icons {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -258,11 +272,11 @@ input::placeholder {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  border-radius: 50%;
+  color: var(--dim);
 }
 .icons [aria-pressed="true"] {
-  background: var(--cedar);
-  color: var(--on-cedar);
+  color: var(--link);
+  scale: 1.25;
 }
 .cat {
   display: flex;

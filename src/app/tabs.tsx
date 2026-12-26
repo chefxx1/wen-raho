@@ -31,7 +31,7 @@ export function TabBar() {
           aria-current={t.id === tab ? 'page' : undefined}
           onClick={() => (t.id === tab ? scrollToTop() : navigate(t.id))}
         >
-          <Icon name={t.icon} size={23} />
+          <Icon name={t.icon} size={25} />
           {t.label}
         </button>
       ))}

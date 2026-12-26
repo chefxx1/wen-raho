@@ -1,4 +1,4 @@
-import { Activity, useLayoutEffect, useRef } from 'react'
+import { Activity, useEffect, useLayoutEffect, useRef } from 'react'
 import { AppProvider, useApp } from '@/app/AppContext'
 import { ErrorScreen } from '@/app/ErrorScreen'
 import type { TabId } from '@/app/navigation'
@@ -7,6 +7,7 @@ import type { Session } from '@/app/session'
 import { OpenSheets } from '@/app/sheets'
 import { Toast } from '@/app/Toast'
 import { TABS, TabBar } from '@/app/tabs'
+import { moveIconsWhenPressed } from '@/ui/iconMotion'
 
 export function App({ session }: { session: Session }) {
   return (
@@ -24,6 +25,7 @@ function Main() {
   const opened = useRef(new Set([tab]))
   opened.current.add(tab)
   useScrollMemory(tab)
+  useEffect(moveIconsWhenPressed, [])
   return (
     <>
       {TABS.filter((t) => opened.current.has(t.id)).map(({ id, Screen }) => (

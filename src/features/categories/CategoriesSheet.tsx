@@ -24,13 +24,13 @@ export function CategoriesSheet({ onClosed }: { onClosed: () => void }) {
                 <li key={c.id}>
                   {custom.has(c.id) ? (
                     <button type="button" className="cat" onClick={() => open({ name: 'category', id: c.id })}>
-                      <Icon name={c.icon} />
+                      <Icon name={c.icon} size={24} />
                       <span dir="auto">{c.name}</span>
                       <small>Edit</small>
                     </button>
                   ) : (
                     <div className="cat">
-                      <Icon name={c.icon} />
+                      <Icon name={c.icon} size={24} />
                       <span>{c.name}</span>
                     </div>
                   )}

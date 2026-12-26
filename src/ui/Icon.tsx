@@ -1,111 +1,5 @@
-import {
-  ArrowLeftRight,
-  Baby,
-  BookOpen,
-  Box,
-  Briefcase,
-  Building2,
-  Bus,
-  Car,
-  ChartLine,
-  ChartNoAxesColumn,
-  ChevronLeft,
-  ChevronRight,
-  CircleDollarSign,
-  Clapperboard,
-  Clock,
-  Coffee,
-  Droplet,
-  Dumbbell,
-  Ellipsis,
-  Fuel,
-  Gem,
-  Gift,
-  GraduationCap,
-  HeartPulse,
-  House,
-  Laptop,
-  Layers,
-  type LucideIcon,
-  PawPrint,
-  Percent,
-  Phone,
-  Plane,
-  PlugZap,
-  Plus,
-  ReceiptText,
-  RefreshCw,
-  Scissors,
-  Search,
-  Settings,
-  Shirt,
-  ShoppingBag,
-  ShoppingBasket,
-  SlidersHorizontal,
-  Smartphone,
-  Store,
-  TrendingUp,
-  Utensils,
-  Wallet,
-  Wifi,
-  Wrench,
-  X,
-  Zap,
-} from 'lucide-react'
-
-const ICONS: Record<string, LucideIcon> = {
-  basket: ShoppingBasket,
-  fork: Utensils,
-  coffee: Coffee,
-  bus: Bus,
-  fuel: Fuel,
-  plug: PlugZap,
-  bolt: Zap,
-  wifi: Wifi,
-  phone: Smartphone,
-  water: Droplet,
-  home: House,
-  school: GraduationCap,
-  bag: ShoppingBag,
-  health: HeartPulse,
-  gym: Dumbbell,
-  film: Clapperboard,
-  gift: Gift,
-  plane: Plane,
-  percent: Percent,
-  dots: Ellipsis,
-  briefcase: Briefcase,
-  wallet: Wallet,
-  laptop: Laptop,
-  store: Store,
-  sliders: SlidersHorizontal,
-  swap: ArrowLeftRight,
-  invest: TrendingUp,
-  gem: Gem,
-  chart: ChartLine,
-  layers: Layers,
-  coin: CircleDollarSign,
-  building: Building2,
-  box: Box,
-  car: Car,
-  shirt: Shirt,
-  scissors: Scissors,
-  baby: Baby,
-  paw: PawPrint,
-  book: BookOpen,
-  wrench: Wrench,
-  call: Phone,
-  settings: Settings,
-  clock: Clock,
-  bars: ChartNoAxesColumn,
-  search: Search,
-  plus: Plus,
-  close: X,
-  left: ChevronLeft,
-  right: ChevronRight,
-  refresh: RefreshCw,
-  receipt: ReceiptText,
-}
+import { useId } from 'react'
+import { ICON_SHAPES } from '@/ui/iconShapes'
 
 /** Offered when creating a category. */
 export const CATEGORY_ICONS = [
@@ -139,7 +33,33 @@ export const CATEGORY_ICONS = [
   'wallet',
 ]
 
-export function Icon({ name, size = 20 }: { name: string; size?: number }) {
-  const Glyph = ICONS[name] ?? Ellipsis
-  return <Glyph size={size} strokeWidth={1.75} aria-hidden />
+interface IconProps {
+  name: string
+  size?: number
+  /** Half dollar green, half lira rose. */
+  split?: boolean
+}
+
+/** A solid icon in the colour of the text around it. Its movement when pressed is in iconMotion.ts. */
+export function Icon({ name, size = 20, split }: IconProps) {
+  const id = useId()
+  return (
+    <svg
+      className="icon"
+      data-icon={name}
+      width={size}
+      height={size}
+      viewBox="0 0 256 256"
+      fill={split ? `url(#${id})` : 'currentColor'}
+      aria-hidden="true"
+    >
+      {split && (
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0.5" className="split-usd" />
+          <stop offset="0.5" className="split-lbp" />
+        </linearGradient>
+      )}
+      <path d={ICON_SHAPES[name] ?? ICON_SHAPES.dots} />
+    </svg>
+  )
 }

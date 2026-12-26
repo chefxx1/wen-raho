@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { useApp } from '@/app/AppContext'
+import type { SheetRequest } from '@/app/navigation'
 import { formatMoney, signedNumber } from '@/domain/money'
 import { portfolioOf } from '@/domain/portfolio'
 import { walletOf } from '@/domain/transactions'
@@ -13,6 +14,13 @@ const HIGHEST = 104
 /** How much of a note shows above the one in front: always readable, and more the more of the money it holds. */
 const peek = (value: number, total: number) =>
   Math.round(LOWEST + (HIGHEST - LOWEST) * (total > 0 ? Math.min(1, Math.max(0, value) / total) : 0))
+
+const ACTIONS: { sheet: SheetRequest; icon: string; label: string }[] = [
+  { sheet: { name: 'expense' }, icon: 'receipt', label: 'Expense' },
+  { sheet: { name: 'income' }, icon: 'income', label: 'Income' },
+  { sheet: { name: 'exchange' }, icon: 'swap', label: 'Exchange' },
+  { sheet: { name: 'budget' }, icon: 'budget', label: 'Budget' },
+]
 
 interface Held {
   money: 'usd' | 'lbp' | 'gold'
@@ -117,16 +125,12 @@ export function Wallet() {
       <Notes notes={notes} />
       <div className="pocket">
         <div className="actions">
-          <button type="button" className="pay" onClick={() => open({ name: 'expense' })}>
-            <Icon name="plus" />
-            Expense
-          </button>
-          <button type="button" onClick={() => open({ name: 'income' })}>
-            Income
-          </button>
-          <button type="button" onClick={() => open({ name: 'exchange' })}>
-            Exchange
-          </button>
+          {ACTIONS.map(({ sheet, icon, label }) => (
+            <button key={sheet.name} type="button" onClick={() => open(sheet)}>
+              <Icon name={icon} size={30} />
+              {label}
+            </button>
+          ))}
         </div>
         <label className="include">
           <span>
