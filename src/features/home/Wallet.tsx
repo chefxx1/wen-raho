@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { useApp } from '@/app/AppContext'
 import { formatMoney, signedNumber } from '@/domain/money'
 import { portfolioOf } from '@/domain/portfolio'
@@ -6,29 +6,72 @@ import { walletOf } from '@/domain/transactions'
 import { Icon } from '@/ui/Icon'
 import { NotePattern } from '@/ui/NotePattern'
 
-/** How far a note sticks out of the pocket: always readable, and further the more of the money it holds. */
-const peek = (value: number, total: number) =>
-  Math.round(58 + 46 * (total > 0 ? Math.min(1, Math.max(0, value) / total) : 0))
+// The middle of a note always shows, because that is where assistive technology taps.
+const LOWEST = 62
+const HIGHEST = 104
 
-interface NoteProps {
+/** How much of a note shows above the one in front: always readable, and more the more of the money it holds. */
+const peek = (value: number, total: number) =>
+  Math.round(LOWEST + (HIGHEST - LOWEST) * (total > 0 ? Math.min(1, Math.max(0, value) / total) : 0))
+
+interface Held {
   money: 'usd' | 'lbp' | 'gold'
   name: string
   amount: string
   value: number
-  total: number
   action: string
   onClick: () => void
 }
 
-function Note({ money, name, amount, value, total, action, onClick }: NoteProps) {
-  const style = { '--peek': `${peek(value, total)}px`, '--len': amount.length } as CSSProperties
+/** The notes come out of the pocket when the app starts, and not each time the screen is shown. */
+let started = false
+
+/** `up` is how far the note stands out of the pocket. It rises there from `from`, or is there at once without it. */
+function Note({ note, up, from }: { note: Held; up: number; from?: number }) {
+  const { money, name, amount, action, onClick } = note
+  const [start, setStart] = useState(from)
+  const style = {
+    transform: `translateY(-${up}px)`,
+    '--from': start === undefined ? undefined : `-${start}px`,
+    '--len': amount.length,
+  } as CSSProperties
   return (
-    <button type="button" className="note" data-money={money} style={style} onClick={onClick}>
+    <button
+      type="button"
+      className="note"
+      data-money={money}
+      data-rising={start !== undefined || undefined}
+      style={style}
+      onClick={onClick}
+      onAnimationEnd={() => setStart(undefined)}
+    >
       <NotePattern />
       <span>{name}</span>
       <b>{amount}</b>
       <em>{action}</em>
     </button>
+  )
+}
+
+/** Notes from back to front, each lifted by what shows of it and of every note in front. */
+function Notes({ notes }: { notes: Held[] }) {
+  const shown = useRef(false)
+  const total = notes.reduce((sum, note) => sum + Math.max(0, note.value), 0)
+  const peeks = notes.map((note) => peek(note.value, total))
+  useEffect(() => {
+    shown.current = true
+    started = true
+  }, [])
+  const height = peeks.reduce((sum, p) => sum + p, 0)
+  return (
+    <div className="notes" style={{ height }}>
+      {notes.map((note, i) => {
+        const inFront = peeks.slice(i + 1).reduce((sum, p) => sum + p, 0)
+        // At the start all notes come from the pocket. One added later comes from behind the note in front of it.
+        const from = started ? (shown.current ? inFront : undefined) : 0
+        return <Note key={note.money} note={note} up={inFront + peeks[i]} from={from} />
+      })}
+    </div>
   )
 }
 
@@ -38,45 +81,40 @@ export function Wallet() {
   const { includeInvestments, rate } = state.settings
   const cash = walletOf(state)
   const portfolio = portfolioOf(state)
-  const liras = (cash.lbp * 100) / rate
-  const invested = includeInvestments ? portfolio.valueCents : 0
-  const total = Math.max(0, cash.usd) + Math.max(0, liras) + invested
   const action = state.openingSet || state.transactions.length > 0 ? 'Adjust' : 'Set'
   const openCash = () => open({ name: 'cash' })
 
+  const notes: Held[] = [
+    {
+      money: 'usd',
+      name: 'Dollars',
+      amount: formatMoney(cash.usd, 'USD'),
+      value: cash.usd,
+      action,
+      onClick: openCash,
+    },
+    {
+      money: 'lbp',
+      name: 'Liras',
+      amount: signedNumber(cash.lbp, 'LBP'),
+      value: (cash.lbp * 100) / rate,
+      action,
+      onClick: openCash,
+    },
+  ]
+  if (includeInvestments)
+    notes.unshift({
+      money: 'gold',
+      name: 'Invested',
+      amount: formatMoney(portfolio.valueCents, 'USD'),
+      value: portfolio.valueCents,
+      action: 'Open',
+      onClick: () => navigate('invest'),
+    })
+
   return (
     <section className="wallet" aria-label="Wallet">
-      <div className="notes">
-        {includeInvestments && (
-          <Note
-            money="gold"
-            name="Invested"
-            amount={formatMoney(portfolio.valueCents, 'USD')}
-            value={invested}
-            total={total}
-            action="Open"
-            onClick={() => navigate('invest')}
-          />
-        )}
-        <Note
-          money="usd"
-          name="Dollars"
-          amount={formatMoney(cash.usd, 'USD')}
-          value={cash.usd}
-          total={total}
-          action={action}
-          onClick={openCash}
-        />
-        <Note
-          money="lbp"
-          name="Liras"
-          amount={signedNumber(cash.lbp, 'LBP')}
-          value={liras}
-          total={total}
-          action={action}
-          onClick={openCash}
-        />
-      </div>
+      <Notes notes={notes} />
       <div className="pocket">
         <div className="actions">
           <button type="button" className="pay" onClick={() => open({ name: 'expense' })}>

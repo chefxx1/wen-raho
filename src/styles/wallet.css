@@ -1,29 +1,44 @@
-/* Notes standing in a pocket. Each note is taller than what shows, and the next one covers the rest. */
-.wallet {
-  --overlap: 26px;
-}
+/* Notes standing in a pocket. All start behind it and are lifted by a transform, set in Wallet.tsx. */
 main > .wallet {
   margin-top: 4px;
 }
 .notes {
   container-type: inline-size;
-  display: grid;
-  padding: 0 14px;
+  position: relative;
+  margin: 0 14px;
+  transition: height 0.5s var(--ease);
 }
 .note {
   position: relative;
   display: flex;
   align-items: baseline;
   gap: 10px;
-  height: calc(var(--peek) + var(--overlap));
-  margin-bottom: calc(var(--overlap) * -1);
   padding: 15px 16px 0;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
   background: var(--money);
   color: var(--money-ink);
   text-align: left;
-  transition: height 0.55s var(--ease);
+}
+.notes .note {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 116px;
+  transition:
+    transform 0.5s var(--ease),
+    translate 0.2s var(--ease-out);
+}
+.notes .note[data-rising] {
+  animation: from-pocket 0.6s var(--ease) backwards;
+}
+/* A pressed note is pulled out a little. */
+.notes .note:active {
+  translate: 0 -5px;
+}
+@keyframes from-pocket {
+  from {
+    transform: translateY(var(--from));
+  }
 }
 .note + .note {
   box-shadow: 0 -2px 0 rgb(0 0 0 / 0.14);
@@ -91,10 +106,6 @@ main > .wallet {
   background: var(--cedar-light);
   font-size: 16px;
   font-weight: 600;
-  transition: transform 0.15s;
-}
-.actions button:active {
-  transform: scale(0.97);
 }
 .actions .pay {
   background: #fff;
@@ -138,7 +149,11 @@ main > .gold-note {
 .gold-note > :not(.note-pattern) {
   position: relative;
 }
+/* Pushed to the side, so the engraving is not behind the digits. */
 .gold-note .note-pattern {
+  left: auto;
+  right: -84px;
+  width: calc(100% + 84px);
   opacity: 0.2;
   height: 100%;
   min-height: 104px;
@@ -169,7 +184,9 @@ main > .gold-note {
 }
 /* Turned around, so the engraving is not behind the digits. */
 .note.big .note-pattern {
-  transform: scaleX(-1);
+  transform: translateX(-34px) scaleX(-1);
+  width: calc(100% + 34px);
+  opacity: 0.22;
 }
 .note.big .amount {
   height: 100%;

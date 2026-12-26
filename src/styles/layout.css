@@ -31,9 +31,6 @@
 .top .icon-button:last-child {
   margin-right: -10px;
 }
-.icon-button:active {
-  background: var(--fill);
-}
 .icon-button.filled {
   background: var(--fill);
 }
@@ -49,7 +46,7 @@
   justify-content: center;
   padding: 6px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
     max(8px, env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(20px) saturate(1.6);
   border-top: 0.5px solid var(--line);
 }
@@ -89,7 +86,45 @@
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  animation: rise 0.28s var(--ease);
+}
+.total :is(i, b) {
+  display: inline-block;
+  font-style: normal;
+  font-weight: inherit;
+}
+/* A larger amount rolls up and a smaller one down. The old digit stays until the new one arrives. */
+.total [data-moves="up"] {
+  --roll: 0.4em;
+}
+.total [data-moves="down"] {
+  --roll: -0.4em;
+}
+.total [data-before] {
+  position: relative;
+}
+.total [data-before] b {
+  animation: roll-in 0.42s var(--ease-out) 0.12s backwards;
+}
+.total [data-before]::before {
+  content: attr(data-before);
+  position: absolute;
+  opacity: 0;
+  animation: roll-out 0.24s var(--ease-out) 0.12s backwards;
+}
+@keyframes roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--roll));
+  }
+}
+@keyframes roll-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--roll) * -1));
+  }
 }
 .total small {
   display: inline-flex;
@@ -135,9 +170,6 @@
   border-radius: 14px;
   font-weight: 600;
   font-size: 16px;
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
 }
 .primary {
   background: var(--cedar);
@@ -152,11 +184,6 @@
 }
 .secondary {
   background: var(--fill);
-}
-.primary:active,
-.secondary:active {
-  transform: scale(0.98);
-  opacity: 0.85;
 }
 
 main > section {
