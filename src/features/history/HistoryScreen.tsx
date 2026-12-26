@@ -7,8 +7,8 @@ import { dayLabel } from '@/domain/dates'
 import { filterTx, NO_FILTER, type TxFilter } from '@/domain/filters'
 import type { Transaction } from '@/domain/types'
 import { FilterSheet } from '@/features/history/FilterSheet'
-import { NoTransactions } from '@/features/transactions/NoTransactions'
 import { TransactionRow } from '@/features/transactions/TransactionRow'
+import { Empty } from '@/ui/Empty'
 import { Segmented } from '@/ui/fields'
 import { Icon } from '@/ui/Icon'
 
@@ -123,9 +123,16 @@ export function HistoryScreen() {
           </ul>
         </section>
       ))}
-      {!found.length && (
-        <NoTransactions text={filtered && state.transactions.length ? 'Nothing matches these filters.' : undefined} />
-      )}
+      {!found.length &&
+        (filtered && state.transactions.length ? (
+          <Empty title="Nothing matches these filters">
+            <button type="button" className="secondary" onClick={() => change(NO_FILTER)}>
+              Clear filters
+            </button>
+          </Empty>
+        ) : (
+          <Empty title="Nothing recorded yet" text="Everything you spend, earn and exchange is kept here." />
+        ))}
       {found.length > limit && (
         <button type="button" className="secondary" onClick={() => setLimit(limit + PAGE)}>
           Show more

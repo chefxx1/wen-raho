@@ -2,7 +2,7 @@ import { expect, test } from './fixtures'
 
 test('starts empty', async ({ app, page }) => {
   await expect(app.total()).toContainText('0.00')
-  await expect(page.getByText('No transactions yet.')).toBeVisible()
+  await expect(page.getByText('Start with the cash you have')).toBeVisible()
 })
 
 test('records $20 paid with 447,500 LBP change as a $15 expense', async ({ app, page }) => {
@@ -52,6 +52,8 @@ test('explains what is missing before saving', async ({ app, page }) => {
   await app.field('Date').fill('2090-01-01')
   await app.button('Save expense').click()
   await expect(page.getByRole('alert')).toHaveText('The date cannot be in the future.')
+  await app.button('Cancel').click()
+  await expect(app.wallet()).toBeVisible()
 })
 
 test('reads typed separators the way people use them', async ({ app }) => {

@@ -147,7 +147,9 @@ export function Sheet({ title, onClosed, children, footer, tall, closeLabel = 'C
 
 function Discard({ onDiscard, onKeep }: { onDiscard: () => void; onKeep: () => void }) {
   const keep = useRef<HTMLButtonElement>(null)
-  useEffect(() => keep.current?.focus(), [])
+  useEffect(() => {
+    keep.current?.focus()
+  }, [])
   return (
     <div className="sheet-foot discard">
       <p role="alert">Close without saving?</p>

@@ -77,6 +77,8 @@ input::placeholder {
   color: var(--red);
 }
 .error {
+  scroll-margin: 12px;
+  animation: rise 0.24s var(--ease-out);
   font-size: 15px;
   font-weight: 500;
 }

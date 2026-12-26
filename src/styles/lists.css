@@ -105,22 +105,50 @@
 .empty {
   display: grid;
   justify-items: center;
-  gap: 12px;
-  padding: 44px 0 20px;
-  color: var(--soft);
+  gap: 6px;
+  padding: 26px 0 20px;
   text-align: center;
 }
+.empty h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 .empty p {
+  max-width: 300px;
+  font-size: 15px;
   color: var(--dim);
+  text-wrap: balance;
 }
-.empty small {
-  font-size: 14px;
-  color: var(--dim);
-}
-.empty .primary {
+.empty :is(.primary, .secondary) {
   width: auto;
   padding: 0 26px;
-  margin-top: 10px;
+  margin-top: 14px;
+}
+/* A few notes held in a hand. */
+.fan {
+  position: relative;
+  width: 150px;
+  height: 84px;
+  margin-bottom: 14px;
+}
+.fan span {
+  position: absolute;
+  inset: 12px 14px auto;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--money);
+  color: var(--money-ink);
+  rotate: -9deg;
+  transform-origin: 50% 160%;
+}
+.fan span + span {
+  rotate: 7deg;
+  box-shadow: 0 -1px 6px rgb(0 0 0 / 0.16);
+}
+.fan .note-pattern {
+  height: 100%;
 }
 .status {
   white-space: nowrap;

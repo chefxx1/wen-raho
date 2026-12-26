@@ -4,14 +4,14 @@ import { convertMinor, valueIn } from '@/domain/money'
 import { portfolioOf } from '@/domain/portfolio'
 import { newestFirst, walletOf } from '@/domain/transactions'
 import { Wallet } from '@/features/home/Wallet'
-import { NoTransactions } from '@/features/transactions/NoTransactions'
 import { TransactionRow } from '@/features/transactions/TransactionRow'
 import { BigAmount } from '@/ui/BigAmount'
+import { Empty } from '@/ui/Empty'
 
 const RECENT = 6
 
 export function HomeScreen() {
-  const { state, display, setDisplay, navigate } = useApp()
+  const { state, display, setDisplay, navigate, open } = useApp()
   const { rate, includeInvestments } = state.settings
   const wallet = walletOf(state)
   const portfolio = portfolioOf(state)
@@ -27,25 +27,36 @@ export function HomeScreen() {
       </section>
       <Wallet />
 
-      <section>
-        <div className="section-head">
-          <h2>Transactions</h2>
-          {state.transactions.length > RECENT && (
-            <button type="button" className="text-button" onClick={() => navigate('history')}>
-              See all
-            </button>
+      {recent.length > 0 || state.openingSet ? (
+        <section>
+          <div className="section-head">
+            <h2>Transactions</h2>
+            {state.transactions.length > RECENT && (
+              <button type="button" className="text-button" onClick={() => navigate('history')}>
+                See all
+              </button>
+            )}
+          </div>
+          {recent.length ? (
+            <ul className="plain">
+              {recent.map((tx) => (
+                <TransactionRow key={tx.id} tx={tx} showDate />
+              ))}
+            </ul>
+          ) : (
+            <Empty title="Nothing recorded yet" text="Your first expense or income shows up here." />
           )}
-        </div>
-        {recent.length ? (
-          <ul className="plain">
-            {recent.map((tx) => (
-              <TransactionRow key={tx.id} tx={tx} showDate />
-            ))}
-          </ul>
-        ) : (
-          <NoTransactions />
-        )}
-      </section>
+        </section>
+      ) : (
+        <Empty
+          title="Start with the cash you have"
+          text="Count your dollars and liras once. After that, every payment comes out of your wallet."
+        >
+          <button type="button" className="primary" onClick={() => open({ name: 'cash', opening: true })}>
+            Set my cash
+          </button>
+        </Empty>
+      )}
     </>
   )
 }

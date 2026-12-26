@@ -9,6 +9,7 @@ import { StatusLabel, signedPercent, toneOf } from '@/features/investments/Statu
 import { PROVIDERS } from '@/prices'
 import { BigAmount } from '@/ui/BigAmount'
 import { LineChart } from '@/ui/charts'
+import { Empty } from '@/ui/Empty'
 import { Icon } from '@/ui/Icon'
 import { NotePattern } from '@/ui/NotePattern'
 
@@ -36,14 +37,15 @@ export function InvestScreen() {
         </button>
       </Header>
       {!p.holdings.length ? (
-        <div className="empty">
-          <Icon name="gem" size={56} />
-          <p>No investments yet.</p>
-          <small>Track gold, silver, stocks, crypto, property and more.</small>
+        <Empty
+          title="Add what you own"
+          text="Gold, silver, stocks, crypto, property and more. Market prices are filled in for you."
+          notes={['gold', 'gold']}
+        >
           <button type="button" className="primary" onClick={() => open({ name: 'holding' })}>
             Add investment
           </button>
-        </div>
+        </Empty>
       ) : (
         <>
           <section className="balance gold-note">

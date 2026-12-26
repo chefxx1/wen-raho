@@ -1,4 +1,4 @@
-import { type ChangeEvent, type CSSProperties, type ReactNode, useId, useLayoutEffect, useRef } from 'react'
+import { type ChangeEvent, type CSSProperties, type ReactNode, useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { cleanNumber, groupDigits, latinDigits } from '@/domain/money'
 import type { Currency } from '@/domain/types'
 
@@ -240,9 +240,17 @@ export function Chips<T extends string>({
   )
 }
 
-export const ErrorText = ({ children }: { children: ReactNode }) =>
-  children ? (
-    <p className="error" role="alert">
+/** What is wrong with a form. It comes into view, because the button that was pressed may be far from it. */
+export function ErrorText({ children }: { children: ReactNode }) {
+  const text = useRef<HTMLParagraphElement>(null)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new message has to be seen as well
+  useEffect(() => {
+    text.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [children])
+  if (!children) return null
+  return (
+    <p ref={text} className="error" role="alert">
       {children}
     </p>
-  ) : null
+  )
+}
