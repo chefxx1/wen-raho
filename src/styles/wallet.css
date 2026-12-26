@@ -63,7 +63,25 @@ main > .wallet {
   background: var(--money);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--money-ink) 35%, transparent);
 }
-.note > :not(.note-pattern) {
+/* The sign stands between the amount and the engraving, which moves aside for it. */
+.money-sign {
+  position: absolute;
+  top: 6px;
+  right: 88px;
+  height: 74px;
+  fill: var(--money-ink);
+  opacity: 0.2;
+}
+.money-sign[data-sign="lbp"] {
+  top: 5px;
+  height: 54px;
+}
+.notes .note:not([data-money="gold"]) .note-pattern {
+  left: auto;
+  right: -62px;
+  width: calc(100% + 62px);
+}
+.note > :not(.note-pattern, .money-sign) {
   position: relative;
 }
 .note-pattern {
@@ -180,6 +198,17 @@ main > .gold-note {
   transform: translateX(-34px) scaleX(-1);
   width: calc(100% + 34px);
   opacity: 0.22;
+}
+.note.big .money-sign {
+  top: 50%;
+  right: auto;
+  left: 50%;
+  height: 78px;
+  translate: -50% -50%;
+}
+.note.big .money-sign[data-sign="lbp"] {
+  height: 62px;
+  opacity: 0.13;
 }
 .note.big .amount {
   height: 100%;

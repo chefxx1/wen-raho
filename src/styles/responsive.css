@@ -10,6 +10,9 @@
   .notes .note > em {
     display: none;
   }
+  .notes .money-sign {
+    right: 18px;
+  }
   .notes .note > b {
     font-size: min(21px, calc((100cqw - 104px) / (var(--len) * 0.6)));
   }
@@ -85,7 +88,8 @@
     --line: #8e8e93;
     --fill-strong: #636368;
   }
-  .note-pattern {
+  .note-pattern,
+  .money-sign {
     display: none;
   }
 }
