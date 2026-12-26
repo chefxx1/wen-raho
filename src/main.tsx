@@ -17,5 +17,9 @@ browserPlatform()
     ),
   )
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => {}))
+}
+
 // Asks the browser not to evict the data when space runs low.
 void navigator.storage?.persist?.().catch(() => false)
