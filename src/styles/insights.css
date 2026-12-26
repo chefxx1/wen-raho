@@ -59,7 +59,7 @@
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: var(--ink);
+  background: var(--money-bar, var(--cedar));
   transition: width 0.4s var(--ease);
 }
 .meter small,
@@ -94,4 +94,47 @@
 .meters i,
 .meters small {
   grid-column: 1 / -1;
+}
+
+.figures .lead .answer {
+  margin-top: 2px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+.answer b {
+  font-weight: 700;
+  color: var(--ink);
+}
+.split {
+  margin-top: 16px;
+}
+.split p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 7px;
+  font-size: 14px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.meters .split-bar,
+.split-bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.split .split-bar {
+  height: 18px;
+  border-radius: 9px;
+}
+.meters .split-bar b,
+.split .split-bar b {
+  height: 100%;
+  border-radius: 0;
+  background: var(--money-bar);
 }

@@ -10,6 +10,10 @@ import { toneOf } from '@/features/investments/StatusLabel'
 import { BarChart } from '@/ui/charts'
 import { Segmented } from '@/ui/fields'
 import { Icon } from '@/ui/Icon'
+import { SplitBar } from '@/ui/SplitBar'
+
+const percent = (part: number, whole: number) =>
+  part / whole < 0.01 ? 'under 1%' : `${Math.round((part / whole) * 100)}%`
 
 export function InsightsScreen() {
   const { state, display, setDisplay, open, today } = useApp()
@@ -40,9 +44,14 @@ export function InsightsScreen() {
     ...data.categories,
     ...Object.keys(state.budget.categories)
       .filter((id) => !data.categories.some((c) => c.id === id))
-      .map((id) => ({ id, amount: 0 })),
+      .map((id) => ({ id, amount: 0, usd: 0, lbp: 0 })),
   ]
-  const top = data.categories[0]?.amount ?? 0
+  const favourite = data.categories[0]
+  const top = favourite?.amount ?? 0
+  const paidIn = data.categories.reduce((sum, c) => ({ usd: sum.usd + c.usd, lbp: sum.lbp + c.lbp }), {
+    usd: 0,
+    lbp: 0,
+  })
   const earliest = txs.map((t) => t.date).sort()[0] ?? today
 
   return (
@@ -83,6 +92,12 @@ export function InsightsScreen() {
         <div className="lead">
           <dt>Spent</dt>
           <dd>{money(totals.spending)}</dd>
+          {favourite && (
+            <dd className="answer">
+              Mostly on <b dir="auto">{categoryOf(state, favourite.id).name}</b>,{' '}
+              {percent(favourite.amount, totals.spending)}
+            </dd>
+          )}
         </div>
         <div>
           <dt>Income</dt>
@@ -93,6 +108,15 @@ export function InsightsScreen() {
           <dd data-tone={toneOf(net)}>{money(net, true)}</dd>
         </div>
       </dl>
+      {totals.spending > 0 && (
+        <div className="split">
+          <SplitBar usd={paidIn.usd} lbp={paidIn.lbp} />
+          <p>
+            <span>{money(paidIn.usd)} in dollars</span>
+            <span>{money(paidIn.lbp)} in liras</span>
+          </p>
+        </div>
+      )}
 
       <section>
         <div className="section-head">
@@ -126,7 +150,11 @@ export function InsightsScreen() {
           label={`Daily spending in ${monthLabel(month)}`}
           labels={data.daily.map((_, i) => dayLabel(`${month}-${String(i + 1).padStart(2, '0')}`))}
           ticks={data.daily.map((_, i) => ([0, 7, 14, 21, 28].includes(i) ? String(i + 1) : ''))}
-          series={[{ name: 'Spent', tone: 'ink', values: data.daily }]}
+          stacked
+          series={[
+            { name: 'In dollars', tone: 'usd', values: data.daily.map((d) => d.usd) },
+            { name: 'In liras', tone: 'lbp', values: data.daily.map((d) => d.lbp) },
+          ]}
           format={money}
           axis={(v) => formatCompact(v, display)}
           rest={<span>{money(totals.spending / elapsed)} a day on average</span>}
@@ -150,19 +178,19 @@ export function InsightsScreen() {
                     {category.name}
                   </span>
                   <span>{money(c.amount)}</span>
-                  <i>
-                    <b
-                      style={{
-                        width: `${cap ? Math.min(100, (c.amount / cap) * 100) : top ? (c.amount / top) * 100 : 0}%`,
-                      }}
-                    />
-                  </i>
+                  {cap && c.amount > cap ? (
+                    <i>
+                      <b style={{ width: '100%' }} />
+                    </i>
+                  ) : (
+                    <SplitBar usd={c.usd} lbp={c.lbp} of={cap || top} />
+                  )}
                   <small>
                     {cap
                       ? c.amount > cap
                         ? `${money(c.amount - cap)} over its ${money(cap)} budget`
                         : `${money(cap - c.amount)} left of ${money(cap)}`
-                      : `${c.amount / totals.spending < 0.01 ? 'Under 1' : Math.round((c.amount / totals.spending) * 100)}% of spending`}
+                      : `${percent(c.amount, totals.spending)} of spending`}
                   </small>
                 </li>
               )

@@ -51,10 +51,32 @@
   visibility: hidden;
 }
 .chart i[data-tone="ink"] {
-  background: var(--ink);
+  background: var(--cedar);
+}
+.chart i[data-tone="gold"] {
+  background: var(--gold-bar);
 }
 .chart i[data-tone="soft"] {
   background: var(--soft);
+}
+.chart i[data-tone="usd"] {
+  background: var(--usd-bar);
+}
+.chart i[data-tone="lbp"] {
+  background: var(--lbp-bar);
+}
+.bars[data-stacked] .bar-slot {
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-items: center;
+}
+.bars[data-stacked] i {
+  flex: none;
+  width: min(20px, 100% - 2px);
+  border-radius: 2px;
+}
+.bars[data-stacked] i[data-empty] {
+  display: none;
 }
 .ticks {
   display: flex;
@@ -105,7 +127,7 @@
   stroke-linecap: round;
 }
 .line-value {
-  stroke: var(--ink);
+  stroke: var(--gold-bar);
 }
 .line-base {
   stroke: var(--soft);
@@ -115,7 +137,7 @@
   stroke-width: 1;
 }
 .line-dot {
-  fill: var(--ink);
+  fill: var(--gold-bar);
   stroke: var(--bg);
   stroke-width: 2;
 }

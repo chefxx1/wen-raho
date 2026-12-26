@@ -28,7 +28,7 @@ function useCursor(count: number) {
 
 export interface Series {
   name: string
-  tone: 'ink' | 'soft'
+  tone: 'ink' | 'soft' | 'usd' | 'lbp'
   values: number[]
 }
 
@@ -40,6 +40,7 @@ export function BarChart({
   format,
   axis,
   rest,
+  stacked,
 }: {
   label: string
   labels: string[]
@@ -50,8 +51,14 @@ export function BarChart({
   axis: (value: number) => string
   /** Shown while nothing is selected. */
   rest: ReactNode
+  /** Piles the series up instead of placing them side by side. */
+  stacked?: boolean
 }) {
-  const max = Math.max(...series.flatMap((s) => s.values), 0)
+  const heights = labels.map((_, i) => {
+    const values = series.map((s) => s.values[i])
+    return stacked ? values.reduce((sum, value) => sum + value, 0) : Math.max(...values)
+  })
+  const max = Math.max(...heights, 0)
   const { index, handlers } = useCursor(labels.length)
   return (
     <figure className="chart">
@@ -61,6 +68,7 @@ export function BarChart({
         ) : (
           <>
             <b>{labels[index]}</b>
+            {stacked && <span>{format(heights[index])}</span>}
             {series.map((s) => (
               <span key={s.name}>
                 {series.length > 1 && `${s.name} `}
@@ -71,7 +79,13 @@ export function BarChart({
         )}
       </figcaption>
       {max > 0 && <span className="chart-max">{axis(max)}</span>}
-      <div className="bars" {...handlers} role="img" aria-label={`${label}. Use the arrow keys to read values.`}>
+      <div
+        className="bars"
+        data-stacked={stacked || undefined}
+        {...handlers}
+        role="img"
+        aria-label={`${label}. Use the arrow keys to read values.`}
+      >
         {labels.map((name, i) => (
           <div key={name} className="bar-slot" data-dim={(index !== null && index !== i) || undefined}>
             {series.map((s) => (
@@ -186,7 +200,7 @@ export function LineChart({
       </div>
       <div className="legend">
         <span>
-          <i data-tone="ink" />
+          <i data-tone="gold" />
           Value
         </span>
         <span>

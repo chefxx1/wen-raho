@@ -1,6 +1,6 @@
 import { addMonths, daysInMonth, monthOf } from '@/domain/dates'
 import { convertMinor } from '@/domain/money'
-import { incomeOf, spendingOf, txValue } from '@/domain/transactions'
+import { incomeOf, type Split, spendingOf, splitValue, txValue } from '@/domain/transactions'
 import type { AppState, Currency, Money, Transaction } from '@/domain/types'
 
 export interface MonthTotals {
@@ -22,20 +22,33 @@ export function monthTotals(txs: Transaction[], month: string, currency: Currenc
   return totals
 }
 
-export function byCategory(txs: Transaction[], month: string, currency: Currency): { id: string; amount: number }[] {
-  const sums = new Map<string, number>()
-  for (const tx of txs) {
-    const spent = monthOf(tx.date) === month ? spendingOf(tx) : null
-    if (spent) sums.set(spent.category, (sums.get(spent.category) ?? 0) + txValue(tx, spent.amount, currency))
-  }
-  return [...sums].map(([id, amount]) => ({ id, amount })).sort((a, b) => b.amount - a.amount)
+const add = (a: Split, b: Split): Split => ({ usd: a.usd + b.usd, lbp: a.lbp + b.lbp })
+const NOTHING: Split = { usd: 0, lbp: 0 }
+
+export interface CategoryTotal extends Split {
+  id: string
+  amount: number
 }
 
-export function dailySpending(txs: Transaction[], month: string, currency: Currency): number[] {
-  const days = new Array<number>(daysInMonth(month)).fill(0)
+export function byCategory(txs: Transaction[], month: string, currency: Currency): CategoryTotal[] {
+  const sums = new Map<string, Split>()
   for (const tx of txs) {
     const spent = monthOf(tx.date) === month ? spendingOf(tx) : null
-    if (spent) days[Number(tx.date.slice(8)) - 1] += txValue(tx, spent.amount, currency)
+    if (spent)
+      sums.set(spent.category, add(sums.get(spent.category) ?? NOTHING, splitValue(tx, spent.amount, currency)))
+  }
+  return [...sums]
+    .map(([id, split]) => ({ id, ...split, amount: split.usd + split.lbp }))
+    .sort((a, b) => b.amount - a.amount)
+}
+
+export function dailySpending(txs: Transaction[], month: string, currency: Currency): Split[] {
+  const days = new Array<Split>(daysInMonth(month)).fill(NOTHING)
+  for (const tx of txs) {
+    const spent = monthOf(tx.date) === month ? spendingOf(tx) : null
+    if (!spent) continue
+    const index = Number(tx.date.slice(8)) - 1
+    days[index] = add(days[index], splitValue(tx, spent.amount, currency))
   }
   return days
 }

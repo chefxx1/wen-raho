@@ -19,7 +19,7 @@ describe('insights', () => {
         .sort(),
     ).toEqual(['fuel', 'groceries'])
     expect(dailySpending(txs, '2026-12', 'USD')).toHaveLength(31)
-    expect(dailySpending(txs, '2026-12', 'USD')[0]).toBe(2000)
+    expect(dailySpending(txs, '2026-12', 'USD')[0]).toEqual({ usd: 1000, lbp: 1000 })
   })
   it('compares months across a new year', () => {
     expect(recentMonths(txs, '2027-01', 'USD', 3).map((m) => [m.month, m.spending])).toEqual([
