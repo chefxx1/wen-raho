@@ -25,7 +25,7 @@ You pay **$20** and get **447,500 LBP** back at a rate of 89,500. The app takes 
 - Installs on a phone, opens at once on a slow connection and works offline
 - Swipe a transaction to delete it, pull a sheet down to close it, hold the app icon to add an expense (Android)
 
-Colour always says which money it is: green for dollars, rose for liras, gold for investments.
+Colour always says which money it is: green for dollars, rose for liras, gold for investments. The more a note holds, the further it stands out of the wallet.
 
 ## Run it
 
@@ -71,3 +71,8 @@ There is no server, account or tracking. Data stays in the browser on your devic
 - A content security policy allows connections only to the three price services. They receive asset symbols, never amounts.
 - The Finnhub key stays on the device and is left out of backups.
 - Backups and saved data are checked field by field before they are used, and exported text cannot run as a spreadsheet formula.
+
+## Credits
+
+- Icons: [Phosphor Icons](https://phosphoricons.com), MIT
+- Bills: a [$100 note](https://commons.wikimedia.org/wiki/File:Obverse_of_the_series_2009_$100_Federal_Reserve_Note.jpg) by the Bureau of Engraving and Printing and a [100 livres note from 1972](https://commons.wikimedia.org/wiki/File:100-Livres-back-Lebanon-1972.jpg) by the Banque du Liban, both in the public domain. The app shows only a faint, cropped, one-sided part of each, as decoration.

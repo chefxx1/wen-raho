@@ -70,4 +70,6 @@ The back button closes what is on top. `ui/backLayers.ts` keeps one entry in the
 
 **Add a shortcut to the app icon.** Add it to `shortcuts` in `public/manifest.webmanifest` and to `SHORTCUTS` in `app/navigation.ts`.
 
+**Change a bill.** The see-through bills in `src/assets` are made from public domain scans by `scripts/bills.py`. Where they sit on a note is set by `--bill-width`, `--bill-x` and `--bill-y` in `styles/wallet.css`.
+
 **Change the look.** Colours are in `styles/tokens.css`. `data-money="usd"`, `"lbp"` or `"gold"` on an element sets `--money`, `--money-ink` and `--money-bar` for it. Keep those three for money only.
