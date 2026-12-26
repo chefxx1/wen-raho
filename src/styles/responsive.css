@@ -33,11 +33,45 @@
     display: none;
   }
 }
+
+/* Less motion: nothing travels, but changes still fade so they are not missed. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation: none;
-    transition: none;
+    animation-name: none;
+    transition-property: opacity, color, background;
+  }
+  main,
+  .discard,
+  .total [data-before] b {
+    animation-name: appear;
+  }
+  .notes .note:active,
+  .notes .note:hover {
+    translate: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tabs {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --dim: #48484c;
+    --soft: #6a6a70;
+    --line: #8e8e93;
+    --fill-strong: #c7c7cc;
+  }
+  :root[data-look="dark"] {
+    --dim: #d1d1d6;
+    --soft: #a1a1a8;
+    --line: #8e8e93;
+    --fill-strong: #636368;
+  }
+  .note-pattern {
+    display: none;
   }
 }
