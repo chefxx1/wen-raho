@@ -1,14 +1,16 @@
-import { type CSSProperties, Fragment } from 'react'
+import { Fragment } from 'react'
 import { useApp } from '@/app/AppContext'
 import { Header } from '@/app/Header'
 import { dayLabel, timeLabel } from '@/domain/dates'
-import { convertMinor, formatMoney, formatNumber, otherCurrency } from '@/domain/money'
+import { convertMinor, formatMoney } from '@/domain/money'
 import { KINDS, portfolioOf, quoteId } from '@/domain/portfolio'
 import { formatPrice, quantityText } from '@/features/investments/format'
 import { StatusLabel, signedPercent, toneOf } from '@/features/investments/StatusLabel'
 import { PROVIDERS } from '@/prices'
+import { BigAmount } from '@/ui/BigAmount'
 import { LineChart } from '@/ui/charts'
 import { Icon } from '@/ui/Icon'
+import { NotePattern } from '@/ui/NotePattern'
 
 export function InvestScreen() {
   const { state, display, setDisplay, open, refresh, refreshing, priceErrors } = useApp()
@@ -20,7 +22,6 @@ export function InvestScreen() {
   const lastUpdate = used.length ? Math.max(...used.map((q) => q.fetchedAt)) : null
   const failed = [...new Set(market.map((v) => priceErrors[quoteId(v.holding) as string]).filter(Boolean))]
   const sources = [...new Set(market.map((v) => KINDS[v.holding.kind].market))].flatMap((m) => (m ? PROVIDERS[m] : []))
-  const digits = formatNumber(convert(p.valueCents), display)
 
   return (
     <>
@@ -45,17 +46,9 @@ export function InvestScreen() {
         </div>
       ) : (
         <>
-          <section className="balance">
-            <button
-              type="button"
-              className="total"
-              style={{ '--len': digits.length } as CSSProperties}
-              onClick={() => setDisplay(otherCurrency(display))}
-              aria-label={`Portfolio value ${digits} ${display}. Show in ${otherCurrency(display)}`}
-            >
-              <span key={display}>{digits}</span>
-              <small>{display}</small>
-            </button>
+          <section className="balance gold-note">
+            <NotePattern />
+            <BigAmount label="Portfolio value" minor={convert(p.valueCents)} currency={display} onSwitch={setDisplay} />
             {p.gainCents !== null && (
               <p className="gain" data-tone={toneOf(p.gainCents)}>
                 {show(p.gainCents, true)}
@@ -92,7 +85,7 @@ export function InvestScreen() {
                     className="tx"
                     onClick={() => open({ name: 'holdingDetail', id: v.holding.id })}
                   >
-                    <span className="tx-icon">
+                    <span className="tx-icon" data-money="gold">
                       <Icon name={KINDS[v.holding.kind].icon} />
                     </span>
                     <span className="tx-text">
@@ -122,7 +115,7 @@ export function InvestScreen() {
               <div className="section-head">
                 <h2>Allocation</h2>
               </div>
-              <ul className="meters">
+              <ul className="meters" data-money="gold">
                 {p.allocation.map((a) => (
                   <li key={a.kind}>
                     <span>{KINDS[a.kind].plural}</span>

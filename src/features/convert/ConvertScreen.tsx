@@ -5,6 +5,7 @@ import { convertMinor, isValidRate, otherCurrency, parseAmount, parseNumber, toI
 import type { Currency } from '@/domain/types'
 import { rateInput } from '@/features/transactions/details'
 import { AmountField, Chips, ErrorText, NumberInput, Row } from '@/ui/fields'
+import { NotePattern } from '@/ui/NotePattern'
 
 export function ConvertScreen() {
   const { state, open } = useApp()
@@ -28,16 +29,18 @@ export function ConvertScreen() {
       <Header title="Convert" />
       <div className="convert">
         {(['USD', 'LBP'] as const).map((c) => (
-          <AmountField
-            key={c}
-            currency={c}
-            label={c === 'USD' ? 'Dollars' : 'Liras'}
-            value={shown(c)}
-            onChange={(v) => {
-              setFrom(c)
-              setText(v)
-            }}
-          />
+          <div key={c} className="note big" data-money={c === 'USD' ? 'usd' : 'lbp'}>
+            <NotePattern />
+            <AmountField
+              currency={c}
+              label={c === 'USD' ? 'Dollars' : 'Liras'}
+              value={shown(c)}
+              onChange={(v) => {
+                setFrom(c)
+                setText(v)
+              }}
+            />
+          </div>
         ))}
       </div>
       <Chips
