@@ -1,0 +1,97 @@
+/* Insights */
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px -10px 8px;
+}
+.month h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  margin-top: 24px;
+}
+.figures .lead {
+  grid-column: 1 / -1;
+}
+.figures dt {
+  font-size: 15px;
+  color: var(--dim);
+}
+.figures dd {
+  font-size: clamp(14px, 4.3vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.figures .lead dd {
+  font-size: clamp(30px, 10.5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.meter p {
+  color: var(--dim);
+}
+.meter p b {
+  font-size: 20px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.meter > i,
+.meters i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.meter > i {
+  margin: 10px 0 6px;
+}
+.meter i b,
+.meters i b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink);
+  transition: width 0.4s var(--ease);
+}
+.meter small,
+.meters small {
+  font-size: 13px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+[data-over] i b {
+  background: var(--red);
+}
+.meter[data-over] p b {
+  color: var(--red);
+}
+.meters {
+  display: grid;
+  gap: 18px;
+  padding-top: 6px;
+}
+.meters li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  font-size: 16px;
+}
+.meters li span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.meters i,
+.meters small {
+  grid-column: 1 / -1;
+}

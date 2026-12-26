@@ -1,0 +1,37 @@
+:root {
+  --bg: #fff;
+  --raised: #fff;
+  --ink: #000;
+  --dim: #6a6a70;
+  --fill: #f2f2f7;
+  --fill-strong: #e5e5ea;
+  --line: #e8e8ed;
+  --soft: #b9b9c0;
+  --blue: #0071e3;
+  --green: #1c7c36;
+  --red: #d70015;
+  --backdrop: rgb(0 0 0 / 0.32);
+  --gutter: 20px;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+:root[data-look="dark"] {
+  --bg: #000;
+  --raised: #1c1c1e;
+  --ink: #fff;
+  --dim: #a1a1a8;
+  --fill: #1c1c1e;
+  --fill-strong: #3a3a3c;
+  --line: #2c2c2e;
+  --soft: #636368;
+  --blue: #409cff;
+  --green: #30d158;
+  --red: #ff6961;
+  --backdrop: rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+:root[data-look="dark"] .sheet {
+  --fill: #2c2c2e;
+  --line: #3a3a3c;
+  --bg: #1c1c1e;
+}

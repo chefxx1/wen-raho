@@ -1,0 +1,15 @@
+.convert {
+  margin: 18px 0;
+}
+.convert + .chips {
+  margin-bottom: 22px;
+}
+.convert ~ .hint {
+  margin: 12px 0 18px;
+}
+.convert .amount {
+  min-height: 78px;
+}
+.convert .amount-input {
+  font-size: clamp(26px, 8.6vw, 38px);
+}

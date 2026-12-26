@@ -1,0 +1,186 @@
+/* Lists */
+.tx {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  border-radius: 10px;
+}
+.tx:active {
+  opacity: 0.6;
+}
+.tx-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fill);
+  flex: none;
+}
+.tx-text {
+  flex: 1;
+  display: grid;
+  gap: 1px;
+}
+.tx-text > span {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+}
+.tx small {
+  font-size: 13px;
+  color: var(--dim);
+}
+.tx small[data-tone="green"] {
+  color: var(--green);
+}
+.tx small[data-tone="red"] {
+  color: var(--red);
+}
+.tx-amount {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  max-width: 58%;
+}
+.tx-amount > span {
+  font-weight: 600;
+}
+.day {
+  margin-top: 22px;
+}
+.day h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dim);
+  padding-bottom: 2px;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 44px 0 20px;
+  color: var(--soft);
+  text-align: center;
+}
+.empty p {
+  color: var(--dim);
+}
+.empty small {
+  font-size: 14px;
+  color: var(--dim);
+}
+.empty .primary {
+  width: auto;
+  padding: 0 26px;
+  margin-top: 10px;
+}
+.status {
+  white-space: nowrap;
+}
+.status[data-status="live"] {
+  color: var(--green);
+}
+.status[data-status="stale"],
+.status[data-status="none"] {
+  color: var(--red);
+}
+
+/* Search and filters */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--dim);
+}
+.search input {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--ink);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.search:focus-within {
+  outline: 2px solid var(--blue);
+}
+.segmented {
+  display: flex;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--fill);
+}
+.segmented label {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.segmented label[data-on] {
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+:root[data-look="dark"] .segmented label[data-on] {
+  background: #636366;
+}
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.segmented label:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 18px;
+  background: var(--fill);
+  font-size: 14px;
+  font-weight: 500;
+}
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.active-filters {
+  margin-top: 10px;
+}

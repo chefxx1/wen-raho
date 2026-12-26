@@ -1,0 +1,40 @@
+@media (max-width: 350px) {
+  .segmented label {
+    padding: 0 3px;
+    font-size: 12px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions button {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+  .categories small {
+    font-size: 11px;
+  }
+}
+@media (min-width: 700px) {
+  .sheet {
+    border-radius: 22px;
+    margin-bottom: 24px;
+    max-height: calc(100dvh - 48px);
+  }
+  .sheet[data-tall] {
+    height: min(780px, calc(100dvh - 48px));
+  }
+  .sheet-layer {
+    align-items: center;
+  }
+  .sheet {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+  }
+}

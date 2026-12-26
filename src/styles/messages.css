@@ -1,0 +1,42 @@
+.toast {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  min-height: 46px;
+  padding: 6px 18px;
+  border-radius: 23px;
+  background: #1c1c1e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  animation: pop 0.3s var(--ease);
+}
+:root[data-look="dark"] .toast {
+  background: #3a3a3c;
+}
+.toast button {
+  color: #64b5ff;
+  font-weight: 600;
+  min-height: 34px;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+}
+.banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--red);
+  font-size: 14px;
+}
