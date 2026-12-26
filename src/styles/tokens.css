@@ -26,7 +26,9 @@
   --gold-bar: #c98f00;
   --backdrop: rgb(8 32 24 / 0.42);
   --gutter: 20px;
+  /* Motion: --ease for large things that travel, --ease-out for small things that appear. */
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
 :root[data-look="dark"] {

@@ -29,6 +29,9 @@
   .sheet {
     margin: 0;
   }
+  .sheet::after {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
