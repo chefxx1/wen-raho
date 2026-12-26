@@ -32,6 +32,10 @@ export function formatNumber(minor: number, currency: Currency): string {
   return currency === 'USD' ? usdFormat.format(abs / 100) : intFormat.format(abs)
 }
 
+/** For places where the currency is shown separately. */
+export const signedNumber = (minor: number, currency: Currency) =>
+  `${Math.round(minor) < 0 ? MINUS : ''}${formatNumber(minor, currency)}`
+
 export function formatMoney(minor: number, currency: Currency, options: { sign?: boolean } = {}): string {
   const rounded = Math.round(minor)
   const sign = rounded < 0 ? MINUS : options.sign && rounded > 0 ? '+' : ''

@@ -184,15 +184,3 @@
 .active-filters {
   margin-top: 10px;
 }
-
-/* Which money a transaction used. */
-.tx-icon[data-money="usd"],
-.tx-icon[data-money="lbp"],
-.tx-icon[data-money="gold"] {
-  background: var(--money);
-  color: var(--money-ink);
-}
-.tx-icon[data-money="both"] {
-  background: linear-gradient(135deg, var(--usd) 50%, var(--lbp) 50%);
-  color: #000;
-}

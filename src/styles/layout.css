@@ -12,6 +12,14 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+.top h1 span {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--dim);
+}
 .icon-button {
   display: grid;
   place-items: center;
@@ -65,7 +73,7 @@
 
 /* Balance */
 .balance {
-  padding: 26px 0 28px;
+  padding: 18px 0 14px;
   container-type: inline-size;
 }
 .total {
@@ -76,7 +84,7 @@
   text-align: left;
 }
 .total span {
-  font-size: min(60px, calc((100cqw - 52px) / (var(--len) * 0.56)));
+  font-size: min(60px, calc((100cqw - 76px) / (var(--len) * 0.56)));
   line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -84,43 +92,23 @@
   white-space: nowrap;
   animation: rise 0.28s var(--ease);
 }
+.total small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--money);
+  color: var(--money-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
-}
-.total small {
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--dim);
-}
-.wallets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  min-height: 44px;
-  align-items: center;
-  font-size: 15px;
-  color: var(--dim);
-  font-variant-numeric: tabular-nums;
-  text-align: left;
-}
-.wallets b {
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--soft);
-  text-underline-offset: 3px;
-}
-.include {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 36px;
-  font-size: 15px;
-  color: var(--dim);
-  cursor: pointer;
 }
 .gain {
   margin-top: 6px;
@@ -136,11 +124,6 @@
   color: var(--dim);
 }
 
-.actions {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: 8px;
-}
 .primary,
 .secondary {
   display: inline-flex;
@@ -158,8 +141,8 @@
     transform 0.15s;
 }
 .primary {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--cedar);
+  color: var(--on-cedar);
 }
 .primary[data-tone="red"] {
   background: var(--red);

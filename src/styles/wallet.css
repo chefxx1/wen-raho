@@ -1,0 +1,214 @@
+/* Notes standing in a pocket. Each note is taller than what shows, and the next one covers the rest. */
+.wallet {
+  --overlap: 26px;
+}
+main > .wallet {
+  margin-top: 4px;
+}
+.notes {
+  container-type: inline-size;
+  display: grid;
+  padding: 0 14px;
+}
+.note {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  height: calc(var(--peek) + var(--overlap));
+  margin-bottom: calc(var(--overlap) * -1);
+  padding: 15px 16px 0;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: var(--money);
+  color: var(--money-ink);
+  text-align: left;
+  transition: height 0.55s var(--ease);
+}
+.note + .note {
+  box-shadow: 0 -2px 0 rgb(0 0 0 / 0.14);
+}
+.note > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.note > b {
+  flex: 1;
+  font-size: min(21px, calc((100cqw - 178px) / (var(--len) * 0.6)));
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.note > em {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--money);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--money-ink) 35%, transparent);
+}
+.note > :not(.note-pattern) {
+  position: relative;
+}
+.note-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 104px;
+  fill: none;
+  stroke: var(--money-ink);
+  stroke-width: 0.6;
+  opacity: 0.34;
+}
+.pocket {
+  position: relative;
+  padding: 18px 14px 10px;
+  border-radius: 8px 8px 24px 24px;
+  background: var(--cedar);
+  color: var(--on-cedar);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.18);
+}
+/* The stitching along the pocket. */
+.pocket::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px auto;
+  border-top: 1.5px dashed rgb(255 255 255 / 0.32);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 8px;
+}
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 50px;
+  border-radius: 12px;
+  background: var(--cedar-light);
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.15s;
+}
+.actions button:active {
+  transform: scale(0.97);
+}
+.actions .pay {
+  background: #fff;
+  color: #0f3d2e;
+}
+.include {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.include small {
+  display: block;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.pocket .switch:not(:checked) {
+  background: var(--cedar-light);
+}
+.pocket :focus-visible {
+  outline-color: #fff;
+}
+
+/* Investments sit on their own gold note. */
+main > .gold-note {
+  --money: var(--gold);
+  --money-ink: var(--gold-ink);
+  position: relative;
+  margin-top: 10px;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--money);
+  color: var(--money-ink);
+}
+.gold-note > :not(.note-pattern) {
+  position: relative;
+}
+.gold-note .note-pattern {
+  opacity: 0.2;
+  height: 100%;
+  min-height: 104px;
+}
+.gold-note .hint,
+.gold-note .updated,
+.gold-note .gain {
+  color: inherit;
+}
+.gold-note .total small {
+  background: color-mix(in srgb, var(--gold-ink) 14%, transparent);
+  color: inherit;
+}
+
+/* The converter: one note for each currency. */
+.convert {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.note.big {
+  display: block;
+  height: 104px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 16px;
+  box-shadow: none;
+}
+/* Turned around, so the engraving is not behind the digits. */
+.note.big .note-pattern {
+  transform: scaleX(-1);
+}
+.note.big .amount {
+  height: 100%;
+  border: 0;
+}
+.note.big :is(.amount-label, .amount-currency, .amount-input) {
+  color: inherit;
+}
+.note.big .amount-input {
+  font-size: clamp(26px, 8.6vw, 38px);
+}
+.note.big .amount-input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+.note.big .amount-currency {
+  background: none;
+}
+.note.big .chip {
+  background: color-mix(in srgb, var(--money-ink) 14%, transparent);
+}
+.note.big:focus-within {
+  box-shadow: inset 0 0 0 2px var(--money-ink);
+}
+.convert + .chips {
+  margin-bottom: 22px;
+}
+.convert ~ .hint {
+  margin: 12px 0 18px;
+}
+
+/* Which money a transaction used. */
+.tx-icon[data-money="usd"],
+.tx-icon[data-money="lbp"],
+.tx-icon[data-money="gold"] {
+  background: var(--money);
+  color: var(--money-ink);
+}
+.tx-icon[data-money="both"] {
+  background: linear-gradient(135deg, var(--usd) 50%, var(--lbp) 50%);
+  color: #000;
+}

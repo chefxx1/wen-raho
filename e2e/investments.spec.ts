@@ -47,7 +47,7 @@ test('buys crypto from cash and sells part of it', async ({ app, page }) => {
   await expect(app.total()).toContainText('250.00')
   await app.goTo('Home')
   await expect(app.wallet()).toContainText('$850.00')
-  await expect(app.wallet()).toContainText('0 LBP')
+  await expect(app.wallet()).toContainText('Liras0')
 })
 
 test('never shows a missing price as zero', async ({ app, page }) => {

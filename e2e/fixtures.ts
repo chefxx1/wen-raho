@@ -19,7 +19,7 @@ export class App {
 
   button = (name: string | RegExp) => this.page.getByRole('button', { name, exact: typeof name === 'string' })
   field = (name: string) => this.page.getByLabel(name, { exact: true })
-  wallet = () => this.page.locator('.wallets')
+  wallet = () => this.page.getByRole('region', { name: 'Wallet' })
   total = () => this.page.locator('.total')
 
   goTo = (tab: string) => this.page.getByRole('navigation').getByRole('button', { name: tab }).click()
@@ -31,7 +31,7 @@ export class App {
   }
 
   async startWith(usd: string, lbp: string) {
-    await this.wallet().click()
+    await this.button(/^Dollars/).click()
     await this.field('Cash, USD').fill(usd)
     await this.field('Cash, LBP').fill(lbp)
     await this.save('Save')
