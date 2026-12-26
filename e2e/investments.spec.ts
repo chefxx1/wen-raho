@@ -12,7 +12,7 @@ test('values gold coins that were owned already without touching cash', async ({
   await app.save('Add to portfolio')
   // 4 x 7.98805 g x 22/24 / 31.1034768 x $4,000
   await expect(app.total()).toContainText('3,766.72')
-  await expect(page.locator('.status')).toHaveText('Live')
+  await expect(page.locator('.status:visible')).toHaveText('Live')
 
   await app.goTo('Home')
   await expect(app.total()).toContainText('1,000.00')
@@ -33,8 +33,8 @@ test('buys crypto from cash and sells part of it', async ({ app, page }) => {
   await app.field('Paid, LBP').fill('895000')
   await app.save('Add to portfolio')
   await expect(app.total()).toContainText('500.00')
-  await expect(page.locator('.gain')).toContainText('+$90.00')
-  await expect(page.locator('.status')).toHaveText('Delayed')
+  await expect(page.locator('.gain:visible')).toContainText('+$90.00')
+  await expect(page.locator('.status:visible')).toHaveText('Delayed')
 
   await app.button(/^Bitcoin/).click()
   await app.button('Record a sale').click()
@@ -57,7 +57,7 @@ test('never shows a missing price as zero', async ({ app, page }) => {
   await app.field('Symbol').fill('VOO')
   await app.field('Quantity').fill('2')
   await app.save('Add to portfolio')
-  await expect(page.locator('.tx-amount')).toHaveText('No price')
+  await expect(page.locator('.tx-amount:visible')).toHaveText('No price')
   await expect(page.getByText(/1 without a price, not counted/)).toBeVisible()
   await expect(page.getByText(/Add a purchase price to see your return/)).toBeVisible()
   await expect(page.getByText(/\$0\.00 invested/)).toHaveCount(0)

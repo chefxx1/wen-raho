@@ -87,7 +87,7 @@ main {
   margin: 0 auto;
   padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right))
     calc(96px + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
-  animation: appear 0.22s ease-out;
+  animation: appear 0.16s ease-out;
 }
 @keyframes appear {
   from {

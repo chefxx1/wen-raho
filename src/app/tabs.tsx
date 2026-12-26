@@ -7,6 +7,7 @@ import { HomeScreen } from '@/features/home/HomeScreen'
 import { InsightsScreen } from '@/features/insights/InsightsScreen'
 import { InvestScreen } from '@/features/investments/InvestScreen'
 import { Icon } from '@/ui/Icon'
+import { prefersReducedMotion } from '@/ui/motion'
 
 /** Shown in this order. */
 export const TABS: { id: TabId; label: string; icon: string; Screen: ComponentType }[] = [
@@ -17,6 +18,8 @@ export const TABS: { id: TabId; label: string; icon: string; Screen: ComponentTy
   { id: 'convert', label: 'Convert', icon: 'swap', Screen: ConvertScreen },
 ]
 
+const scrollToTop = () => scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+
 export function TabBar() {
   const { tab, navigate } = useApp()
   return (
@@ -26,7 +29,7 @@ export function TabBar() {
           key={t.id}
           type="button"
           aria-current={t.id === tab ? 'page' : undefined}
-          onClick={() => navigate(t.id)}
+          onClick={() => (t.id === tab ? scrollToTop() : navigate(t.id))}
         >
           <Icon name={t.icon} size={23} />
           {t.label}

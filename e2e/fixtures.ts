@@ -20,7 +20,7 @@ export class App {
   button = (name: string | RegExp) => this.page.getByRole('button', { name, exact: typeof name === 'string' })
   field = (name: string) => this.page.getByLabel(name, { exact: true })
   wallet = () => this.page.getByRole('region', { name: 'Wallet' })
-  total = () => this.page.locator('.total')
+  total = () => this.page.locator('.total:visible')
 
   goTo = (tab: string) => this.page.getByRole('navigation').getByRole('button', { name: tab }).click()
 

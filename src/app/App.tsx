@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { Activity, useLayoutEffect, useRef } from 'react'
 import { AppProvider, useApp } from '@/app/AppContext'
 import { ErrorScreen } from '@/app/ErrorScreen'
+import type { TabId } from '@/app/navigation'
 import { StorageBanner } from '@/app/StorageBanner'
 import type { Session } from '@/app/session'
 import { OpenSheets } from '@/app/sheets'
@@ -17,22 +18,37 @@ export function App({ session }: { session: Session }) {
   )
 }
 
+/** Tabs stay as they were left, with their filters and scroll position, once they have been opened. */
 function Main() {
   const { tab } = useApp()
-  const { Screen } = TABS.find((t) => t.id === tab) ?? TABS[0]
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new tab starts at its top
-  useEffect(() => {
-    scrollTo(0, 0)
-  }, [tab])
+  const opened = useRef(new Set([tab]))
+  opened.current.add(tab)
+  useScrollMemory(tab)
   return (
     <>
-      <main key={tab}>
-        <StorageBanner />
-        <Screen />
-      </main>
+      {TABS.filter((t) => opened.current.has(t.id)).map(({ id, Screen }) => (
+        <Activity key={id} mode={id === tab ? 'visible' : 'hidden'}>
+          <main>
+            <StorageBanner />
+            <Screen />
+          </main>
+        </Activity>
+      ))}
       <TabBar />
       <OpenSheets />
       <Toast />
     </>
   )
+}
+
+function useScrollMemory(tab: TabId) {
+  const positions = useRef<Partial<Record<TabId, number>>>({})
+  useLayoutEffect(() => {
+    scrollTo(0, positions.current[tab] ?? 0)
+    const remember = () => {
+      positions.current[tab] = scrollY
+    }
+    addEventListener('scroll', remember, { passive: true })
+    return () => removeEventListener('scroll', remember)
+  }, [tab])
 }

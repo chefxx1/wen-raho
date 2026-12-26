@@ -38,7 +38,7 @@ test('a double tap saves once', async ({ app, page }) => {
     setTimeout(() => button.click(), 50)
   })
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.locator('.tx')).toHaveCount(1)
+  await expect(page.locator('.tx:visible')).toHaveCount(1)
 })
 
 test('explains what is missing before saving', async ({ app, page }) => {
@@ -81,6 +81,6 @@ test('exchanges cash and counts only the fee as spending', async ({ app, page })
   await expect(app.wallet()).toContainText('$399.00')
   await expect(app.wallet()).toContainText('8,900,000')
   await app.goTo('Insights')
-  await expect(page.locator('.figures')).toContainText('$1.00')
-  await expect(page.locator('.figures')).toContainText('Income$0.00')
+  await expect(page.locator('.figures:visible')).toContainText('$1.00')
+  await expect(page.locator('.figures:visible')).toContainText('Income$0.00')
 })
