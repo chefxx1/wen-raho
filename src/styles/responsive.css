@@ -1,4 +1,18 @@
 @media (max-width: 350px) {
+  .top h1 {
+    font-size: 26px;
+  }
+  .top h1 span {
+    margin-left: 8px;
+    font-size: 16px;
+  }
+  /* The whole note opens the same form, so its amount gets the space instead. */
+  .notes .note > em {
+    display: none;
+  }
+  .notes .note > b {
+    font-size: min(21px, calc((100cqw - 104px) / (var(--len) * 0.6)));
+  }
   .segmented label {
     padding: 0 3px;
     font-size: 12px;
@@ -7,7 +21,10 @@
     font-size: 13px;
   }
   .categories small {
+    margin: 0 -5px;
+    max-width: none;
     font-size: 11px;
+    letter-spacing: -0.01em;
   }
 }
 @media (min-width: 700px) {

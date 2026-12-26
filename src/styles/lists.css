@@ -62,6 +62,7 @@
 }
 .tx-text {
   flex: 1;
+  min-width: 30%;
   display: grid;
   gap: 1px;
 }
@@ -88,10 +89,10 @@
   gap: 1px;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  max-width: 58%;
 }
 .tx-amount > span {
   font-weight: 600;
+  white-space: nowrap;
 }
 .day {
   margin-top: 22px;
