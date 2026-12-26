@@ -37,3 +37,15 @@ export function editorFor(tx: Transaction): SheetRequest {
       return tx.side === 'buy' ? { name: 'holding', id: tx.holdingId } : { name: 'sell', id: tx.holdingId, tx }
   }
 }
+
+/** The sheets that can be opened from the app icon, as listed under "shortcuts" in the manifest. */
+const SHORTCUTS: Record<string, SheetRequest> = {
+  expense: { name: 'expense' },
+  income: { name: 'income' },
+  exchange: { name: 'exchange' },
+}
+
+export const shortcutFrom = (query: string): SheetRequest | undefined => {
+  const name = new URLSearchParams(query).get('new') ?? ''
+  return Object.hasOwn(SHORTCUTS, name) ? SHORTCUTS[name] : undefined
+}

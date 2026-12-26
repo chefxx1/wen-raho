@@ -8,7 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react'
-import type { SheetRequest, TabId } from '@/app/navigation'
+import { type SheetRequest, shortcutFrom, type TabId } from '@/app/navigation'
 import { FINNHUB_KEY, type Session } from '@/app/session'
 import { usePrices } from '@/app/usePrices'
 import { useTheme } from '@/app/useTheme'
@@ -77,6 +77,7 @@ export function AppProvider({ session, children }: { session: Session; children:
 
   useTheme(state.settings.theme)
   useBackLayer(tab !== 'home', () => navigate('home'))
+  useShortcut((request) => setSheets([{ key: ++counter.current, request }]))
   const prices = usePrices(store, state.holdings, finnhubKey)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: these are what changes the portfolio's value
@@ -119,4 +120,16 @@ export function AppProvider({ session, children }: { session: Session; children:
     ...prices,
   }
   return <Context value={value}>{children}</Context>
+}
+
+/** Opens the sheet that was picked from the app icon, once, so a reload does not open it again. */
+function useShortcut(open: (request: SheetRequest) => void) {
+  const latest = useRef(open)
+  latest.current = open
+  useEffect(() => {
+    const request = shortcutFrom(location.search)
+    if (!request) return
+    history.replaceState(history.state, '', location.pathname)
+    latest.current(request)
+  }, [])
 }

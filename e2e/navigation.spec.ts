@@ -16,3 +16,11 @@ test('tabs stay as they were left', async ({ app, page }) => {
   await app.goTo('Home')
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
+
+test('opens a new expense from the app icon, but only once', async ({ page }) => {
+  await page.goto('/?new=expense')
+  await expect(page.getByRole('dialog', { name: 'New expense' })).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.total:visible')).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
