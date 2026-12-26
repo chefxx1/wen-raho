@@ -31,10 +31,12 @@ input::placeholder {
   opacity: 1;
 }
 .amount-currency {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--dim);
-  width: 34px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--money);
+  color: var(--money-ink);
+  font-size: 13px;
+  font-weight: 700;
 }
 .amount .chip {
   padding: 0 10px;
@@ -136,7 +138,7 @@ input::placeholder {
   text-align: right;
 }
 .row:focus-within input:not(.switch):focus {
-  color: var(--blue);
+  color: var(--link);
 }
 .row input[type="date"] {
   width: auto;
@@ -148,7 +150,7 @@ input::placeholder {
   height: 40px;
   border: 0;
   background: none;
-  color: var(--blue);
+  color: var(--link);
   outline-offset: -2px;
   text-align: right;
   max-width: 100%;
@@ -226,8 +228,8 @@ input::placeholder {
     color 0.15s;
 }
 .categories [aria-pressed="true"] span {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--cedar);
+  color: var(--on-cedar);
 }
 .categories small {
   font-size: 12px;
@@ -262,8 +264,8 @@ input::placeholder {
   border-radius: 50%;
 }
 .icons [aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--cedar);
+  color: var(--on-cedar);
 }
 .cat {
   display: flex;
@@ -278,7 +280,7 @@ input::placeholder {
   flex: 1;
 }
 .cat small {
-  color: var(--blue);
+  color: var(--link);
   font-size: 14px;
 }
 .matches button {

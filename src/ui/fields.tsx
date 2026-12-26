@@ -108,7 +108,9 @@ export function AmountField({ currency, label, value, onChange, autoFocus, negat
         autoFocus={autoFocus}
         className="amount-input"
       />
-      <span className="amount-currency">{currency}</span>
+      <span className="amount-currency" data-money={currency === 'USD' ? 'usd' : 'lbp'}>
+        {currency}
+      </span>
       {currency === 'LBP' && (
         <button
           type="button"

@@ -7,10 +7,24 @@
   --fill-strong: #e5e5ea;
   --line: #e8e8ed;
   --soft: #b9b9c0;
-  --blue: #0071e3;
+  --link: #17694a;
   --green: #1c7c36;
   --red: #d70015;
-  --backdrop: rgb(0 0 0 / 0.32);
+  /* The brand colour, for the wallet and main buttons. */
+  --cedar: #0f3d2e;
+  --cedar-light: #1f5844;
+  --on-cedar: #fff;
+  /* Colour always says which money it is: dollars, liras or investments. */
+  --usd: #bfe3b4;
+  --usd-ink: #0f3d2e;
+  --usd-bar: #17764a;
+  --lbp: #f7b3c4;
+  --lbp-ink: #6b1233;
+  --lbp-bar: #e06a90;
+  --gold: #f3cf62;
+  --gold-ink: #4d3500;
+  --gold-bar: #c98f00;
+  --backdrop: rgb(8 32 24 / 0.42);
   --gutter: 20px;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
@@ -24,14 +38,39 @@
   --fill-strong: #3a3a3c;
   --line: #2c2c2e;
   --soft: #636368;
-  --blue: #409cff;
+  --link: #7fd0a6;
   --green: #30d158;
   --red: #ff6961;
-  --backdrop: rgb(0 0 0 / 0.6);
+  --cedar: #15503c;
+  --cedar-light: #23684f;
+  --usd: #a5d199;
+  --usd-bar: #268a55;
+  --lbp: #eb9fb3;
+  --lbp-ink: #5a0f2b;
+  --lbp-bar: #d97695;
+  --gold: #e3bd4c;
+  --gold-bar: #b98a1e;
+  --backdrop: rgb(0 0 0 / 0.66);
   color-scheme: dark;
 }
 :root[data-look="dark"] .sheet {
   --fill: #2c2c2e;
   --line: #3a3a3c;
   --bg: #1c1c1e;
+}
+
+[data-money="usd"] {
+  --money: var(--usd);
+  --money-ink: var(--usd-ink);
+  --money-bar: var(--usd-bar);
+}
+[data-money="lbp"] {
+  --money: var(--lbp);
+  --money-ink: var(--lbp-ink);
+  --money-bar: var(--lbp-bar);
+}
+[data-money="gold"] {
+  --money: var(--gold);
+  --money-ink: var(--gold-ink);
+  --money-bar: var(--gold-bar);
 }

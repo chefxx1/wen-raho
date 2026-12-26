@@ -45,6 +45,23 @@ export function incomeOf(tx: Transaction): { category: string; amount: Cash } | 
 /** Valued at the rate stored on the transaction. */
 export const txValue = (tx: Transaction, amount: Cash, currency: Currency) => valueIn(amount, currency, tx.rate)
 
+export interface Split {
+  usd: number
+  lbp: number
+}
+
+/**
+ * How much of an amount came out of each currency, in minor units of `currency`. The parts add up to its value.
+ * When change came back in the other currency, all of it counts for the one that was handed over.
+ */
+export function splitValue(tx: Transaction, amount: Cash, currency: Currency): Split {
+  const total = txValue(tx, amount, currency)
+  if (amount.usd <= 0) return { usd: 0, lbp: total }
+  if (amount.lbp <= 0) return { usd: total, lbp: 0 }
+  const usd = txValue(tx, cash(amount.usd, 0), currency)
+  return { usd, lbp: total - usd }
+}
+
 /** LBP per USD implied by an exchange, or null if either side is empty. */
 export function impliedRate(from: Currency, given: number, received: number): number | null {
   const usd = from === 'USD' ? given : received

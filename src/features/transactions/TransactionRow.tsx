@@ -2,9 +2,17 @@ import { useApp } from '@/app/AppContext'
 import { editorFor } from '@/app/navigation'
 import { dayLabel } from '@/domain/dates'
 import { formatCash, formatMoney, isZero, otherCurrency, subCash } from '@/domain/money'
-import { txIcon, txTitle, txValue } from '@/domain/transactions'
+import { txIcon, txTitle, txValue, walletEffect } from '@/domain/transactions'
 import type { Cash, Currency, Transaction } from '@/domain/types'
 import { Icon } from '@/ui/Icon'
+
+/** Which money the transaction moved, for the colour of its icon. */
+function moneyOf(tx: Transaction): 'usd' | 'lbp' | 'both' | 'gold' {
+  if (tx.type === 'invest') return 'gold'
+  if (tx.type === 'exchange') return 'both'
+  const { usd, lbp } = tx.type === 'expense' ? tx.paid : walletEffect(tx)
+  return usd && lbp ? 'both' : usd ? 'usd' : 'lbp'
+}
 
 interface Summary {
   main: string
@@ -53,7 +61,7 @@ export function TransactionRow({ tx, showDate }: { tx: Transaction; showDate?: b
   return (
     <li>
       <button type="button" className="tx" onClick={() => open(editorFor(tx))}>
-        <span className="tx-icon">
+        <span className="tx-icon" data-money={moneyOf(tx)}>
           <Icon name={txIcon(state, tx)} />
         </span>
         <span className="tx-text">

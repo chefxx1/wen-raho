@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { addCash, cash, valueIn } from '@/domain/money'
-import { impliedRate, incomeOf, spendingOf, txValue, validateTx, walletEffect, walletOf } from '@/domain/transactions'
+import {
+  impliedRate,
+  incomeOf,
+  spendingOf,
+  splitValue,
+  txValue,
+  validateTx,
+  walletEffect,
+  walletOf,
+} from '@/domain/transactions'
 import type { ExchangeTx, IncomeTx, Transaction } from '@/domain/types'
 import { base, expense } from '../helpers'
 
@@ -56,6 +65,24 @@ describe('mixed-currency expenses', () => {
     expect(validateTx(expense(5, 0, 0, 900_000))).toMatch(/change/)
     expect(validateTx(expense(5, 0, 5, 0))).toMatch(/change/)
     expect(validateTx(expense(5, 0, 0, 0, { rate: 0 }))).toMatch(/rate/)
+  })
+})
+
+describe('splitting spending by currency', () => {
+  const split = (tx: Transaction, c: 'USD' | 'LBP' = 'USD') => splitValue(tx, spentCash(tx), c)
+  it('separates the dollar part from the lira part', () => {
+    expect(split(expense(10, 895_000))).toEqual({ usd: 1000, lbp: 1000 })
+    expect(split(expense(10, 895_000), 'LBP')).toEqual({ usd: 895_000, lbp: 895_000 })
+  })
+  it('counts change in the other currency against the one that was paid', () => {
+    expect(split(expense(20, 0, 0, 447_500))).toEqual({ usd: 1500, lbp: 0 })
+    expect(split(expense(0, 1_790_000, 5, 0))).toEqual({ usd: 0, lbp: 1500 })
+  })
+  it('always adds up to the whole expense', () => {
+    for (const tx of [expense(7.35, 123_456), expense(50, 200_000, 3, 0), expense(12, 0, 0, 300_000)]) {
+      const parts = split(tx)
+      expect(parts.usd + parts.lbp).toBeCloseTo(txValue(tx, spentCash(tx), 'USD'), 8)
+    }
   })
 })
 

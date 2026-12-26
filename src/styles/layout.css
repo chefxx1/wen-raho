@@ -30,7 +30,7 @@
   background: var(--fill);
 }
 .icon-button[data-on] {
-  color: var(--blue);
+  color: var(--link);
 }
 
 .tabs {
@@ -60,7 +60,7 @@
   transition: color 0.15s;
 }
 .tabs [aria-current] {
-  color: var(--blue);
+  color: var(--link);
 }
 
 /* Balance */
@@ -195,7 +195,7 @@ main > .balance {
   letter-spacing: -0.015em;
 }
 .text-button {
-  color: var(--blue);
+  color: var(--link);
   font-size: 16px;
   min-height: 44px;
 }

@@ -63,10 +63,10 @@ button:disabled {
   cursor: default;
 }
 a {
-  color: var(--blue);
+  color: var(--link);
 }
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }
 .sheet:focus {
