@@ -1,0 +1,70 @@
+import { useApp } from '@/app/AppContext'
+import { editorFor } from '@/app/navigation'
+import { dayLabel } from '@/domain/dates'
+import { formatCash, formatMoney, isZero, otherCurrency, subCash } from '@/domain/money'
+import { txIcon, txTitle, txValue } from '@/domain/transactions'
+import type { Cash, Currency, Transaction } from '@/domain/types'
+import { Icon } from '@/ui/Icon'
+
+interface Summary {
+  main: string
+  detail: string
+  tone?: 'green'
+}
+
+/** The true value in the chosen currency, with the cash that really changed hands below it. */
+function summarise(tx: Transaction, currency: Currency): Summary {
+  const inCurrency = (amount: Cash, direction: 1 | -1) =>
+    formatMoney(direction * txValue(tx, amount, currency), currency, { sign: true })
+  switch (tx.type) {
+    case 'expense': {
+      const change = isZero(tx.change) ? '' : `, ${formatCash(tx.change)} back`
+      return { main: inCurrency(subCash(tx.paid, tx.change), -1), detail: formatCash(tx.paid) + change }
+    }
+    case 'income':
+      return { main: inCurrency(tx.amount, 1), detail: formatCash(tx.amount), tone: 'green' }
+    case 'invest':
+      return { main: inCurrency(tx.amount, tx.side === 'buy' ? -1 : 1), detail: formatCash(tx.amount) }
+    case 'exchange': {
+      const fee = isZero(tx.fee) ? '' : `, fee ${formatCash(tx.fee)}`
+      return {
+        main: formatMoney(tx.received, otherCurrency(tx.from), { sign: true }),
+        detail: formatMoney(-tx.given, tx.from) + fee,
+      }
+    }
+    case 'adjustment': {
+      const { usd, lbp } = tx.delta
+      const parts = [
+        usd ? formatMoney(usd, 'USD', { sign: true }) : '',
+        lbp ? formatMoney(lbp, 'LBP', { sign: true }) : '',
+      ]
+      const [main = '', detail = ''] = parts.filter(Boolean)
+      return { main, detail }
+    }
+  }
+}
+
+export function TransactionRow({ tx, showDate }: { tx: Transaction; showDate?: boolean }) {
+  const { state, display, open, today } = useApp()
+  const { main, detail, tone } = summarise(tx, display)
+  const title = txTitle(state, tx)
+  const sub = [tx.note && title, showDate && dayLabel(tx.date, today)].filter(Boolean).join(', ')
+  const showDetail = detail !== '' && detail !== main.replace(/^[+\u2212]/, '')
+  return (
+    <li>
+      <button type="button" className="tx" onClick={() => open(editorFor(tx))}>
+        <span className="tx-icon">
+          <Icon name={txIcon(state, tx)} />
+        </span>
+        <span className="tx-text">
+          <span dir="auto">{tx.note || title}</span>
+          {sub && <small>{sub}</small>}
+        </span>
+        <span className="tx-amount">
+          <span data-tone={tone}>{main}</span>
+          {showDetail && <small>{detail}</small>}
+        </span>
+      </button>
+    </li>
+  )
+}
