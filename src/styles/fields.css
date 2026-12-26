@@ -223,9 +223,6 @@ input::placeholder {
   height: 48px;
   border-radius: 50%;
   background: var(--fill);
-  transition:
-    background 0.15s,
-    color 0.15s;
 }
 .categories [aria-pressed="true"] span {
   background: var(--cedar);

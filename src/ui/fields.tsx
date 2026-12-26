@@ -1,4 +1,4 @@
-import { type ChangeEvent, type ReactNode, useId, useLayoutEffect, useRef } from 'react'
+import { type ChangeEvent, type CSSProperties, type ReactNode, useId, useLayoutEffect, useRef } from 'react'
 import { cleanNumber, groupDigits, latinDigits } from '@/domain/money'
 import type { Currency } from '@/domain/types'
 
@@ -170,8 +170,9 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void
 }) {
   const name = useId()
+  const thumb = { '--count': options.length, '--on': options.findIndex((o) => o.value === value) } as CSSProperties
   return (
-    <div className="segmented" role="radiogroup" aria-label={label}>
+    <div className="segmented" role="radiogroup" aria-label={label} style={thumb}>
       {options.map((o) => (
         <label key={o.value} data-on={o.value === value || undefined}>
           <input type="radio" name={name} checked={o.value === value} onChange={() => onChange(o.value)} />

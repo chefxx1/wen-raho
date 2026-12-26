@@ -1,0 +1,94 @@
+/* What a control does under a finger. It answers at once and lets go a little slower. */
+button,
+.segmented {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.primary,
+.secondary,
+.chip,
+.icon-button,
+.actions button,
+.text-button,
+.total small,
+.tabs svg,
+.categories span,
+.icons button,
+.note > em {
+  transition:
+    scale 0.2s var(--ease-out),
+    background 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+:is(.primary, .secondary, .chip, .actions button):active {
+  scale: 0.97;
+  transition-duration: 0.08s;
+}
+:is(.primary, .secondary):active {
+  opacity: 0.88;
+}
+.icon-button:active,
+.total:active small,
+.tabs button:active svg,
+.categories button:active span,
+.icons button:active,
+.note:active > em {
+  scale: 0.9;
+  transition-duration: 0.08s;
+}
+.icon-button:active {
+  background: var(--fill);
+}
+.text-button:active,
+.delete:active {
+  opacity: 0.5;
+}
+button.row,
+.cat,
+.matches button {
+  transition: opacity 0.2s;
+}
+:is(button.row, .cat, .matches button):active {
+  opacity: 0.5;
+  transition-duration: 0.05s;
+}
+/* The highlight reaches a little past the text on both sides. */
+.tx {
+  transition: background 0.3s;
+}
+.tx:active {
+  background: var(--fill);
+  transition-duration: 0.05s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx:hover,
+  .icon-button:hover {
+    background: var(--fill);
+  }
+  .chip:hover,
+  .secondary:hover {
+    background: var(--fill-strong);
+  }
+  .chip[aria-pressed="true"]:hover {
+    background: var(--cedar-light);
+  }
+  .primary:hover {
+    opacity: 0.92;
+  }
+  .tabs button:hover {
+    color: var(--ink);
+  }
+  .tabs [aria-current]:hover {
+    color: var(--link);
+  }
+  .text-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .notes .note:hover {
+    translate: 0 -4px;
+  }
+}
