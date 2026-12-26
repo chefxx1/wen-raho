@@ -59,4 +59,6 @@ test('never shows a missing price as zero', async ({ app, page }) => {
   await app.save('Add to portfolio')
   await expect(page.locator('.tx-amount')).toHaveText('No price')
   await expect(page.getByText(/1 without a price, not counted/)).toBeVisible()
+  await expect(page.getByText(/Add a purchase price to see your return/)).toBeVisible()
+  await expect(page.getByText(/\$0\.00 invested/)).toHaveCount(0)
 })

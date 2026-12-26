@@ -56,8 +56,12 @@ export function InvestScreen() {
               </p>
             )}
             <p className="hint">
-              {show(p.investedCents)} invested
-              {p.uncosted > 0 && `. ${p.uncosted} without a purchase price, left out of the return`}
+              {p.uncosted === p.holdings.length
+                ? 'Add a purchase price to see your return'
+                : `${show(p.investedCents)} invested`}
+              {p.uncosted > 0 &&
+                p.uncosted < p.holdings.length &&
+                `. ${p.uncosted} without a purchase price, left out of the return`}
               {p.unpriced > 0 && `. ${p.unpriced} without a price, not counted`}
             </p>
             {market.length > 0 && (
