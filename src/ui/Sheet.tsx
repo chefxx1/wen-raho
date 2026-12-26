@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useBackLayer } from '@/ui/backLayers'
 import { useSheetMotion } from '@/ui/useSheetMotion'
 
 const CloseContext = createContext<() => void>(() => {})
@@ -53,6 +54,7 @@ export function Sheet({ title, onClosed, children, footer, tall, closeLabel = 'C
     [close],
   )
   const closeNow = useCallback(() => close(), [close])
+  useBackLayer(!closing, dismiss)
 
   useEffect(() => {
     const me = Symbol()

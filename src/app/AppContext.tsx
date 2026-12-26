@@ -17,6 +17,7 @@ import { withSnapshot } from '@/domain/portfolio'
 import type { AppState, Currency } from '@/domain/types'
 import type { Platform } from '@/storage/platform'
 import type { StorageProblem } from '@/storage/store'
+import { useBackLayer } from '@/ui/backLayers'
 
 interface ToastMessage {
   id: number
@@ -75,6 +76,7 @@ export function AppProvider({ session, children }: { session: Session; children:
   const clearToast = useCallback(() => setToast(null), [])
 
   useTheme(state.settings.theme)
+  useBackLayer(tab !== 'home', () => navigate('home'))
   const prices = usePrices(store, state.holdings, finnhubKey)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: these are what changes the portfolio's value

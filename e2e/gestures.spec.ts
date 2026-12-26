@@ -65,3 +65,28 @@ test('asks before throwing away something typed', async ({ app, page }) => {
   await app.button('Discard').click()
   await expect(dialog(page)).toHaveCount(0)
 })
+
+test('going back closes what is on top before it leaves', async ({ app, page }) => {
+  await app.goTo('Insights')
+  await app.button('Settings').click()
+  await app.button('Categories').click()
+  await expect(dialog(page)).toHaveCount(2)
+  await page.goBack()
+  await expect(dialog(page)).toHaveCount(1)
+  await page.goBack()
+  await expect(dialog(page)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Insights' })).toBeVisible()
+  await page.goBack()
+  await expect(app.wallet()).toBeVisible()
+})
+
+test('going back asks before it loses something typed', async ({ app, page }) => {
+  await app.button('Expense').click()
+  await app.field('Paid, USD').fill('20')
+  await page.goBack()
+  await app.button('Keep editing').click()
+  await page.goBack()
+  await app.button('Discard').click()
+  await expect(dialog(page)).toHaveCount(0)
+  await expect(app.wallet()).toBeVisible()
+})
