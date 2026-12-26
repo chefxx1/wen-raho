@@ -1,10 +1,12 @@
 import { useApp } from '@/app/AppContext'
 import { editorFor } from '@/app/navigation'
+import { removeTransaction } from '@/domain/actions'
 import { dayLabel } from '@/domain/dates'
 import { formatCash, formatMoney, isZero, otherCurrency, subCash } from '@/domain/money'
 import { txIcon, txTitle, txValue, walletEffect } from '@/domain/transactions'
 import type { Cash, Currency, Transaction } from '@/domain/types'
 import { Icon } from '@/ui/Icon'
+import { SwipeRow } from '@/ui/SwipeRow'
 
 /** Which money the transaction moved, for the colour of its icon. */
 function moneyOf(tx: Transaction): 'usd' | 'lbp' | 'both' | 'gold' {
@@ -53,7 +55,7 @@ function summarise(tx: Transaction, currency: Currency): Summary {
 }
 
 export function TransactionRow({ tx, showDate }: { tx: Transaction; showDate?: boolean }) {
-  const { state, display, open, today } = useApp()
+  const { state, display, open, today, updateWithUndo } = useApp()
   const { main, detail, tone } = summarise(tx, display)
   const money = moneyOf(tx)
   const title = txTitle(state, tx)
@@ -75,5 +77,7 @@ export function TransactionRow({ tx, showDate }: { tx: Transaction; showDate?: b
       </span>
     </button>
   )
-  return <li>{row}</li>
+  // A purchase goes with its holding, so it is only deleted there.
+  if (tx.type === 'invest' && tx.side === 'buy') return <li>{row}</li>
+  return <SwipeRow onDelete={() => updateWithUndo('Deleted', (s) => removeTransaction(s, tx.id))}>{row}</SwipeRow>
 }
