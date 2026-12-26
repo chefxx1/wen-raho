@@ -38,9 +38,19 @@ Imports point downwards: `features` use `app`, `ui` and `domain`, and `domain` u
 | Data comes from a newer version | It is left untouched and nothing is saved until the app updates |
 | Data comes from an older version | It is upgraded step by step (`storage/migrations.ts`) |
 
+## Movement
+
+1. **What a finger moves uses a spring.** `ui/motion.ts` has the physics. A sheet or a row follows the finger exactly, can be caught halfway and keeps its speed when it is let go.
+2. **Everything else is CSS**, with `--ease` for large things that travel and `--ease-out` for small things that appear. Presses are all in `styles/press.css`.
+3. **Only `transform` and `opacity` move.** The height of the wallet and of a deleted row are the two exceptions, because what is below has to follow.
+4. **Movement explains something**: which note grew, which digits changed, where a message went. Charts stay still, because they are there to be read.
+5. **With "reduce motion" on**, things fade instead of travelling.
+
+The back button closes what is on top. `ui/backLayers.ts` keeps one entry in the browser's history for each open sheet, and one for any tab other than Home.
+
 ## How to...
 
-**Add a category.** Add a line to `BUILT_IN` in `domain/categories.ts`. For a new icon, add it to `ui/Icon.tsx`.
+**Add a category.** Add a line to `BUILT_IN` in `domain/categories.ts`. For a new icon, add it to the list in `scripts/icons.mjs` and run the command written there.
 
 **Add a type of investment.** Add it to `HoldingKind` in `domain/types.ts` and describe it in `KINDS` in `domain/portfolio.ts`. The form, totals and allocation follow.
 
@@ -55,5 +65,9 @@ Imports point downwards: `features` use `app`, `ui` and `domain`, and `domain` u
 **Change the shape of saved data.** Follow the steps at the top of `storage/migrations.ts`. Never edit a released step.
 
 **Sync with a server.** Implement the `Storage` interface in `storage/types.ts` and return it from `storage/platform.ts`. Accounts and conflicts between devices would need their own design.
+
+**Give an icon its own movement.** Add it to `MOVES` in `ui/iconMotion.ts`. Icons without one make a small pop.
+
+**Add a shortcut to the app icon.** Add it to `shortcuts` in `public/manifest.webmanifest` and to `SHORTCUTS` in `app/navigation.ts`.
 
 **Change the look.** Colours are in `styles/tokens.css`. `data-money="usd"`, `"lbp"` or `"gold"` on an element sets `--money`, `--money-ink` and `--money-bar` for it. Keep those three for money only.

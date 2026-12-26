@@ -22,7 +22,8 @@ You pay **$20** and get **447,500 LBP** back at a rate of 89,500. The app takes 
 - Gold, silver, platinum, palladium, stocks, ETFs, crypto, property and custom assets
 - Budgets and monthly insights, including how much you paid in each currency
 - Search, filters, CSV export, backup and restore
-- Installs on a phone and works offline
+- Installs on a phone, opens at once on a slow connection and works offline
+- Swipe a transaction to delete it, pull a sheet down to close it, hold the app icon to add an expense (Android)
 
 Colour always says which money it is: green for dollars, rose for liras, gold for investments.
 
@@ -47,7 +48,7 @@ Every push to `main` runs all of these and then publishes to GitHub Pages.
 
 ## Tech
 
-React 19, TypeScript and Vite, with no other runtime dependency than the Lucide icons. Tests use Vitest and Playwright. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is organised and how to extend it.
+React 19, TypeScript and Vite, with no other runtime dependency. The sheets, swipes and springs are written for this app. Icons are from [Phosphor](https://phosphoricons.com) (MIT). Tests use Vitest and Playwright. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is organised and how to extend it.
 
 ## Install on iPhone
 
