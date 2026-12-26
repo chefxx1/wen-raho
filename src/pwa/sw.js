@@ -23,10 +23,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('./', { ignoreVary: true })))
-    return
-  }
+  // The saved copy comes first, so the app opens at once on a slow connection. A new version is fetched
+  // in the background by the browser's own check of this file, and is used the next time the app opens.
+  const wanted = request.mode === 'navigate' ? './' : request
   // Files carry a content hash in their name, so a Vary header from the host does not matter.
-  event.respondWith(caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)))
+  event.respondWith(caches.match(wanted, { ignoreVary: true }).then((hit) => hit ?? fetch(request)))
 })
